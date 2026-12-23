@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07566e">
+  <meta name="description" content="منصة من العزلة إلى التمكين - عبر الخدمة الاجتماعية الرقمية والعلاج بالحرف اليدوية والتفاعلية التسابقية">
+  <title>من العزلة إلى التمكين — المنصة الرقمية المتكاملة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-main: "Cairo", system-ui, -apple-system, sans-serif;
+      --bg: #f7fbfc;
+      --surface: #ffffff;
+      --ink: #123d50;
+      --ink-soft: #607c86;
+      --blue: #087f9b;
+      --deep: #07566e;
+      --cyan: #12b9c2;
+      --gold: #e6a92e;
+      --purple: #7625b7;
+      --line: #e1eeee;
+      --ok: #22965b;
+      --warn: #c48408;
+      --danger: #b83b3b;
+      --shadow: 0 10px 28px rgba(18, 61, 80, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-main);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      direction: rtl;
+      text-align: right;
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: 0;
+      background: transparent;
+      text-align: right;
+      color: var(--deep);
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--deep), var(--cyan));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .brand b { display: block; font-size: 15px; line-height: 1.3; }
+    .brand small { display: block; font-size: 11px; color: var(--ink-soft); }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      justify-content: center;
+    }
+    .nav-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      transition: 0.2s;
+    }
+    .nav-btn:hover, .nav-btn.active {
+      background: #e6f7f7;
+      color: var(--deep);
+    }
+
+    .mobile-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--deep);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-weight: 700;
+    }
+
+    /* Container & Pages */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 5% 80px;
+    }
+    .page-section { display: none; animation: fadeIn 0.25s ease; }
+    .page-section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Buttons */
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 11px 20px;
+      font-weight: 800;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+    .btn-primary {
+      background: linear-gradient(100deg, var(--deep), var(--cyan));
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(8, 127, 155, 0.2);
+    }
+    .btn-primary:hover { filter: brightness(0.95); }
+    .btn-gold {
+      background: var(--gold);
+      color: #123d50;
+    }
+    .btn-gold:hover { filter: brightness(0.95); }
+    .btn-outline {
+      background: #fff;
+      color: var(--deep);
+      border: 1px solid #cce7e6;
+    }
+    .btn-outline:hover { background: #eff9f8; }
+
+    /* Hero */
+    .hero {
+      border-radius: 26px;
+      background: linear-gradient(120deg, #e7f8f6, #fbfdfd 58%, #fff4d9);
+      padding: 44px 5%;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+      border: 1px solid var(--line);
+      margin-bottom: 36px;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: #e2f5f5;
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.35;
+      margin: 0 0 14px;
+      color: var(--ink);
+    }
+    .hero h1 em { font-style: normal; color: var(--purple); }
+    .hero p { color: var(--ink-soft); margin: 0 0 22px; font-size: 15px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .hero-card h3 { margin: 0 0 12px; font-size: 17px; color: var(--deep); }
+    .hero-card ul { margin: 0; padding-right: 18px; color: var(--ink-soft); font-size: 14px; }
+    .hero-card li { margin-bottom: 8px; }
+
+    /* Grids & Cards */
+    .section-head { margin-bottom: 22px; }
+    .section-head h2 { margin: 4px 0; font-size: 26px; color: var(--ink); }
+    .section-head p { margin: 0; color: var(--ink-soft); font-size: 14px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 32px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-bottom: 28px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(18, 61, 80, 0.04);
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; color: var(--deep); }
+    .card p { margin: 0; color: var(--ink-soft); font-size: 14px; }
+
+    .badge-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: #e6f7f7;
+      color: var(--blue);
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+    }
+
+    .stat-card {
+      background: linear-gradient(145deg, #fff, #f2fbf9);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .stat-card b { display: block; font-size: 26px; color: var(--deep); }
+    .stat-card span { font-size: 13px; color: var(--ink-soft); }
+
+    .notice {
+      background: #eef9f7;
+      border-right: 4px solid var(--gold);
+      padding: 14px 18px;
+      border-radius: 10px;
+      color: #2f5862;
+      font-size: 13px;
+      margin: 18px 0;
+    }
+
+    /* Timeline / Steps */
+    .steps-list { list-style: none; padding: 0; margin: 0; counter-reset: step; }
+    .steps-list li {
+      counter-increment: step;
+      position: relative;
+      padding: 14px 52px 14px 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      margin-bottom: 12px;
+    }
+    .steps-list li::before {
+      content: counter(step);
+      position: absolute;
+      right: 12px;
+      top: 14px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--deep);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .steps-list h4 { margin: 0 0 4px; font-size: 15px; color: var(--deep); }
+    .steps-list p { margin: 0; font-size: 13px; color: var(--ink-soft); }
+
+    /* Forms */
+    .form-card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-weight: 700; font-size: 13px; margin-bottom: 6px; color: var(--deep); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #d5e5e5;
+      border-radius: 11px;
+      background: #fbfdfd;
+      font-size: 14px;
+      color: var(--ink);
+      outline-color: var(--blue);
+    }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    /* Assessment Options */
+    .option-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+    .option-list label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fbfdfd;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .option-list label:hover { border-color: var(--cyan); background: #f2fbfb; }
+
+    /* Skill Bars */
+    .skill-row { margin-bottom: 14px; }
+    .skill-row .meta { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+    .track { height: 10px; background: #e8f1f2; border-radius: 999px; overflow: hidden; }
+    .fill { height: 100%; background: linear-gradient(90deg, var(--deep), var(--cyan)); border-radius: 999px; }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px; }
+    th, td { padding: 13px 15px; border-bottom: 1px solid #edf3f3; text-align: right; }
+    th { background: #f1f8f8; color: var(--deep); font-weight: 800; }
+    tr:last-child td { border-bottom: 0; }
+    .tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .tag.ok { background: #e7f8ef; color: var(--ok); }
+    .tag.watch { background: #fff5db; color: var(--warn); }
+    .tag.alert { background: #fdecec; color: var(--danger); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 61, 80, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 20px;
+      width: min(100%, 520px);
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    /* Floating AI Assistant */
+    .ai-launcher {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 0;
+      background: linear-gradient(135deg, var(--deep), var(--cyan));
+      color: #fff;
+      font-size: 22px;
+      box-shadow: 0 10px 25px rgba(7, 86, 110, 0.35);
+      z-index: 90;
+    }
+    .ai-panel {
+      position: fixed;
+      bottom: 88px;
+      left: 22px;
+      width: min(calc(100vw - 44px), 340px);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: 0 16px 40px rgba(18, 61, 80, 0.22);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 90;
+    }
+    .ai-panel.open { display: flex; }
+    .ai-head {
+      background: var(--deep);
+      color: #fff;
+      padding: 13px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .ai-body {
+      padding: 14px;
+      max-height: 280px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .msg {
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.6;
+      max-width: 88%;
+    }
+    .msg.bot { background: #eef7f7; align-self: flex-start; color: var(--ink); }
+    .msg.user { background: var(--blue); align-self: flex-end; color: #fff; }
+    .ai-foot {
+      display: flex;
+      border-top: 1px solid var(--line);
+      padding: 8px;
+      gap: 8px;
+    }
+    .ai-foot input {
+      flex: 1;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      outline-color: var(--blue);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 50%;
+      transform: translateX(50%);
+      background: var(--ink);
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 120;
+      display: none;
+    }
+    .toast.show { display: block; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      background: #fff;
+      padding: 26px 5%;
+      color: var(--ink-soft);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        right: 0;
+        left: 0;
+        background: #fff;
+        flex-direction: column;
+        padding: 12px 5%;
+        border-bottom: 1px solid var(--line);
+        box-shadow: var(--shadow);
+      }
+      .nav-links.open { display: flex; }
+      .mobile-toggle { display: inline-block; }
+    }
+    @media (max-width: 640px) {
+      .grid-3, .grid-2, .grid-4, .field-row { grid-template-columns: 1fr; }
+      .hero { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="brand" onclick="showPage('home')">
+    <span class="brand-mark">م</span>
+    <span>
+      <b>من العزلة إلى التمكين</b>
+      <small>حوكمة الذكاء العاطفي والخدمة الاجتماعية الرقمية</small>
+    </span>
+  </button>
+
+  <nav class="nav-links" id="navLinks">
+    <button class="nav-btn active" data-page="home" onclick="showPage('home')">الرئيسية</button>
+    <button class="nav-btn" data-page="register" onclick="showPage('register')">التسجيل</button>
+    <button class="nav-btn" data-page="assessment" onclick="showPage('assessment')">التقييم الرقمي</button>
+    <button class="nav-btn" data-page="path" onclick="showPage('path')">المسار الشخصي</button>
+    <button class="nav-btn" data-page="challenges" onclick="showPage('challenges')">التحديات</button>
+    <button class="nav-btn" data-page="profile" onclick="showPage('profile')">الملف الرقمي</button>
+    <button class="nav-btn" data-page="dashboard" onclick="showPage('dashboard')">لوحة المؤسسات</button>
+  </nav>
+
+  <button class="mobile-toggle" onclick="toggleMenu()">القائمة</button>
+</header>
+
+<main class="container">
+
+  <!-- ==================== 1. HOME ==================== -->
+  <section id="home" class="page-section active">
+    <div class="hero">
+      <div>
+        <span class="eyebrow">نحو تحول رقمي موجّه للإنسان</span>
+        <h1>من العزلة إلى <em>التمكين</em><br>عبر الخدمة الاجتماعية الرقمية</h1>
+        <p>
+          نموذج متكامل لحوكمة الذكاء العاطفي المؤسسي والمجتمعي، يجمع بين الخدمة الاجتماعية الرقمية الاستباقية،
+          والعلاج بالحرف اليدوية، والأنشطة التسابقية المحفّزة؛ لتحويل القدرات الإنسانية إلى مشاركة وإنتاج وتمكين مستدام.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="showPage('register')">ابدأ رحلتك الآن</button>
+          <button class="btn btn-outline" onclick="showPage('assessment')">جرّب التقييم الرقمي</button>
+          <button class="btn btn-gold" onclick="showPage('dashboard')">لوحة المؤسسات</button>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>الفكرة والمحاور الأساسية</h3>
+        <ul>
+          <li><strong>الخدمة الاجتماعية الرقمية:</strong> رصد مبكر للاحتياجات وتدخل استباقي ومتابعة مستمرة.</li>
+          <li><strong>الحرف اليدوية:</strong> تفريد الأنشطة وفق القدرات والميول لتنمية المهارات والإنتاج.</li>
+          <li><strong>الأنشطة التسابقية:</strong> منافسة إيجابية لاكتشاف المواهب وتعزيز الثقة بالنفس.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>مؤشرات عالمية للاحتراق الوظيفي (دوافع المشروع)</h2>
+      <p>ارتفاع الضغوط المهنية يستدعي الانتقال من رد الفعل إلى الرصد المبكر والاستجابة الإنسانية الاستباقية.</p>
+    </div>
+    <div class="grid-4">
+      <div class="stat-card"><b>44%</b><span>القطاع الصحي وقطاع التعليم</span></div>
+      <div class="stat-card"><b>43%</b><span>القطاع المالي وسلاسل الإمداد</span></div>
+      <div class="stat-card"><b>37%</b><span>قطاع التكنولوجيا والتحول الرقمي</span></div>
+      <div class="stat-card"><b id="homeCount">5</b><span>مبادرات/حالات مسجلة في النموذج</span></div>
+    </div>
+
+    <div class="section-head">
+      <h2>آليات العمل والتنفيذ (7 مراحل)</h2>
+    </div>
+    <ol class="steps-list">
+      <li><h4>الرصد والتقييم المبدئي</h4><p>تحديد احتياجات المستفيدين ورصد مؤشرات الضغوط والعزلة داخل المؤسسة.</p></li>
+      <li><h4>التخطيط والتدخل الموجّه</h4><p>إعداد خطط تدخل اجتماعي تتناسب مع طبيعة كل قطاع واحتياجات الأفراد.</p></li>
+      <li><h4>تفعيل الخدمة الاجتماعية الرقمية</h4><p>توظيف الأدوات الرقمية في المتابعة وتوثيق الحالات وتحليل المؤشرات.</p></li>
+      <li><h4>تطبيق الحرف اليدوية والأنشطة الإبداعية</h4><p>تنمية المهارات واكتشاف القدرات وفتح مسارات للإنتاج.</p></li>
+      <li><h4>تنفيذ الأنشطة التسابقية والتمكينية</h4><p>تنظيم تحديات محفّزة لتعزيز الدافعية والتسويق والتمكين الاقتصادي.</p></li>
+      <li><h4>المتابعة والتدخل الاستباقي</h4><p>رصد مؤشرات الخطر مبكرًا والتدخل قبل تفاقم المشكلات.</p></li>
+      <li><h4>قياس الأثر والتطوير المستمر</h4><p>مقارنة المؤشرات قبل التدخل وبعده لضمان استدامة الأثر.</p></li>
+    </ol>
+
+    <div class="notice">
+      فكرة وإعداد: <strong>مني صابر يحيي يحيي</strong> (أخصائية اجتماعية — دبلوم خاص صحة نفسية) · تقديم: <strong>مني صابر يحيي</strong> و<strong>علياء محمد سعد</strong>.
+      هذا الملف نموذج أولي تفاعلي يعمل محليًا عبر المتصفح دون خادم خارجي.
+    </div>
+  </section>
+
+  <!-- ==================== 2. REGISTER ==================== -->
+  <section id="register" class="page-section">
+    <div class="section-head">
+      <span class="eyebrow">المرحلة الأولى</span>
+      <h2>استمارة التسجيل والمشاركة</h2>
+      <p>سجّل بياناتك كمشارك فردي أو ضمن فريق ليتم إدراجك في التقييم الرقمي ولوحة المتابعة.</p>
+    </div>
+
+    <div class="form-card">
+      <form id="registerForm">
+        <div class="field-row">
+          <div class="field">
+            <label for="fullName">الاسم الكامل *</label>
+            <input id="fullName" type="text" required placeholder="مثال: أحمد محمد علي">
+          </div>
+          <div class="field">
+            <label for="phone">رقم الهاتف *</label>
+            <input id="phone" type="tel" required placeholder="010xxxxxxxx">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="email">البريد الإلكتروني *</label>
+            <input id="email" type="email" required placeholder="name@example.com">
+          </div>
+          <div class="field">
+            <label for="partType">نوع المشاركة *</label>
+            <select id="partType" onchange="toggleTeamField()">
+              <option value="فردي">فردي</option>
+              <option value="فريق">فريق</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field" id="teamField" style="display:none;">
+          <label for="teamName">اسم الفريق</label>
+          <input id="teamName" type="text" placeholder="مثال: رواد التمكين الرقمي">
+        </div>
+
+        <div class="field">
+          <label for="track">المحور الرئيسي *</label>
+          <select id="track">
+            <option value="الخدمة الاجتماعية الرقمية">الخدمة الاجتماعية الرقمية والاستباقية</option>
+            <option value="الحرف اليدوية">الحرف اليدوية والأنشطة الإبداعية</option>
+            <option value="الأنشطة التسابقية">الأنشطة التسابقية والتمكينية</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="projectTitle">عنوان المبادرة / المشروع *</label>
+          <input id="projectTitle" type="text" required placeholder="مثال: منصة رصد مبكر لدعم الطلاب">
+        </div>
+
+        <div class="field">
+          <label for="projectSummary">ملخص الفكرة</label>
+          <textarea id="projectSummary" rows="3" placeholder="اشرح باختصار كيف تسهم فكرتك في الحد من العزلة وتحقيق التمكين..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">إرسال التسجيل والانتقال للتقييم</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== 3. ASSESSMENT ==================== -->
+  <section id="assessment" class="page-section">
+    <div class="section-head">
+      <span class="eyebrow">المرحلة الثانية</span>
+      <h2>التقييم الرقمي الأولي</h2>
+      <p>أجب عن الأسئلة التالية ليقترح عليك النموذج مسار تطوير مخصص (تحت مراجعة الأخصائي الاجتماعي).</p>
+    </div>
+
+    <div class="card" style="max-width:720px; margin:0 auto;">
+      <div class="field">
+        <label>1. متى تشعر أنك أكثر إنتاجية وتركيزًا؟</label>
+        <ul class="option-list">
+          <li><label><input type="radio" name="q1" value="صباحاً" checked> في الصباح الباكر</label></li>
+          <li><label><input type="radio" name="q1" value="ظهراً"> بعد الظهر</label></li>
+          <li><label><input type="radio" name="q1" value="مساءً"> في المساء</label></li>
+          <li><label><input type="radio" name="q1" value="متغير"> لا يوجد وقت ثابت</label></li>
+        </ul>
+      </div>
+
+      <div class="field">
+        <label>2. عندما تواجه مشكلة جديدة، ما أسلوبك المفضل؟</label>
+        <ul class="option-list">
+          <li><label><input type="radio" name="q2" value="فردي" checked> أحلها بنفسي وأجرب</label></li>
+          <li><label><input type="radio" name="q2" value="استشارة"> أسأل شخصًا أثق به</label></li>
+          <li><label><input type="radio" name="q2" value="بحث"> أبحث عن حل رقمي جاهز</label></li>
+          <li><label><input type="radio" name="q2" value="تأجيل"> أؤجلها حتى تتضح الصورة</label></li>
+        </ul>
+      </div>
+
+      <div class="field">
+        <label>3. ما المجال الأقرب لاهتمامك الحالي؟</label>
+        <ul class="option-list">
+          <li><label><input type="radio" name="q3" value="تواصل" checked> تطوير مهارات التواصل والعمل الجماعي</label></li>
+          <li><label><input type="radio" name="q3" value="حرفي"> تعلم حرفة يدوية وتحويلها لمشروع</label></li>
+          <li><label><input type="radio" name="q3" value="رقمي"> المهارات الرقمية والابتكار</label></li>
+        </ul>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; gap:10px; margin-top:20px;">
+        <button class="btn btn-outline" onclick="showPage('register')">السابق</button>
+        <button class="btn btn-gold" onclick="saveAssessment()">التالي: عرض المسار الشخصي</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. PERSONAL PATH ==================== -->
+  <section id="path" class="page-section">
+    <div class="section-head">
+      <span class="eyebrow">المرحلتان الثالثة والرابعة</span>
+      <h2>التحليل الذكي والمسار الشخصي</h2>
+      <p>خطة تطوير مقترحة بناءً على إجاباتك في التقييم الرقمي.</p>
+    </div>
+
+    <div class="notice">
+      هذا التحليل مؤشر أولي تجريبي، وتتم مراجعته واعتماده من الأخصائي الاجتماعي المختص — ولا يُستخدم لإصدار أي تشخيص نهائي.
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>أبرز نقاط القوة</h3>
+        <ul style="padding-right:18px; color:var(--ink-soft); font-size:14px;">
+          <li>قدرة عالية على حل المشكلات بشكل مستقل.</li>
+          <li>انتظام في أوقات التركيز والتعلم الذاتي.</li>
+          <li>استعداد واضح للمشاركة في المبادرات الرقمية.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>مجالات يُقترح تطويرها</h3>
+        <ul style="padding-right:18px; color:var(--ink-soft); font-size:14px;">
+          <li>مهارات التواصل الفعّال والعمل الجماعي.</li>
+          <li>الثقة في طلب المساندة الاجتماعية عند الحاجة.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-head"><h2>مسارك المقترح للـ 8 أسابيع القادمة</h2></div>
+    <ol class="steps-list">
+      <li><h4>برنامج تدريبي قصير: مهارات التواصل الفعّال</h4><p>أسبوعان عبر المنصة بمتابعة أسبوعية من الأخصائي الاجتماعي.</p></li>
+      <li><h4>الانضمام لتحدي رقمي جماعي</h4><p>تحدي حل مشكلات بالتعاون مع 3 مشاركين آخرين.</p></li>
+      <li><h4>جلسة متابعة مع الأخصائي الاجتماعي</h4><p>مراجعة التقدم وتحديث المسار حسب الاحتياج.</p></li>
+    </ol>
+
+    <div class="hero-actions" style="margin-top:20px;">
+      <button class="btn btn-gold" onclick="showPage('challenges')">استكشف التحديات الرقمية</button>
+      <button class="btn btn-outline" onclick="showPage('profile')">عرض الملف الرقمي</button>
+    </div>
+  </section>
+
+  <!-- ==================== 5. CHALLENGES ==================== -->
+  <section id="challenges" class="page-section">
+    <div class="section-head">
+      <span class="eyebrow">المحور الثالث</span>
+      <h2>التحديات الرقمية واكتشاف المواهب</h2>
+      <p>تحديات تفاعلية تحفّز المشاركة والتعلم وتوثّق إنجازاتك في ملفك الرقمي.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="badge-num">01</div>
+        <h3>حل مشكلة حقيقية في حيّك</h3>
+        <p>اقترح فكرة بسيطة تحسّن حاجة في محيطك وقدّمها في فيديو قصير.</p>
+        <p style="margin-top:12px; font-size:12px; font-weight:700; color:var(--blue);">👥 128 مشارك · ⏳ 10 أيام متبقية</p>
+        <button class="btn btn-outline" style="width:100%; margin-top:12px;" onclick="joinChallenge('حل مشكلة حقيقية في حيّك')">سجّل اهتمامك</button>
+      </div>
+      <div class="card">
+        <div class="badge-num">02</div>
+        <h3>أساسيات التصميم الرقمي</h3>
+        <p>سلسلة تمارين قصيرة تبني مهارة جديدة خطوة بخطوة بشهادة إتمام.</p>
+        <p style="margin-top:12px; font-size:12px; font-weight:700; color:var(--blue);">👥 342 مشارك · ⏳ مستمر</p>
+        <button class="btn btn-outline" style="width:100%; margin-top:12px;" onclick="joinChallenge('أساسيات التصميم الرقمي')">سجّل اهتمامك</button>
+      </div>
+      <div class="card">
+        <div class="badge-num">03</div>
+        <h3>فريق من 4 لمشروع تطوعي</h3>
+        <p>انضم لفريق تحت إشراف ميسّر وخطط لمبادرة تطوعية في أسبوعين.</p>
+        <p style="margin-top:12px; font-size:12px; font-weight:700; color:var(--blue);">👥 56 مشارك · ⏳ 4 أيام متبقية</p>
+        <button class="btn btn-outline" style="width:100%; margin-top:12px;" onclick="joinChallenge('فريق من 4 لمشروع تطوعي')">سجّل اهتمامك</button>
+      </div>
+      <div class="card">
+        <div class="badge-num">04</div>
+        <h3>معرض الإنجازات الشهري</h3>
+        <p>اعرض أي عمل حرفي أو رقمي أنجزته هذا الشهر لتوثيقه في ملفك.</p>
+        <p style="margin-top:12px; font-size:12px; font-weight:700; color:var(--blue);">👥 210 مشارك · ⏳ 20 يومًا متبقية</p>
+        <button class="btn btn-outline" style="width:100%; margin-top:12px;" onclick="joinChallenge('معرض الإنجازات الشهري')">سجّل اهتمامك</button>
+      </div>
+      <div class="card">
+        <div class="badge-num">05</div>
+        <h3>فكرة مشروع صغير من الصفر</h3>
+        <p>اكتب فكرة مشروع في صفحة واحدة واحصل على ملاحظات من ميسّرين.</p>
+        <p style="margin-top:12px; font-size:12px; font-weight:700; color:var(--blue);">👥 74 مشارك · ⏳ 15 يومًا متبقية</p>
+        <button class="btn btn-outline" style="width:100%; margin-top:12px;" onclick="joinChallenge('فكرة مشروع صغير من الصفر')">سجّل اهتمامك</button>
+      </div>
+      <div class="card" style="border-style:dashed; text-align:center; display:flex; flex-direction:column; justify-content:center;">
+        <h3>تحديات جديدة كل أسبوع</h3>
+        <p>المساعد الذكي يرشّح لك تحديًا مناسبًا لمسارك أولًا بأول.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. PROFILE ==================== -->
+  <section id="profile" class="page-section">
+    <div class="section-head">
+      <span class="eyebrow">السجل الشخصي</span>
+      <h2>الملف الرقمي للمستفيد</h2>
+      <p>بيانات عرض توضيحية لمتابعة المهارات المكتسبة والإنجازات الموثّقة.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>سارة أحمد</h3>
+        <p style="margin-bottom:16px;">عضوة منذ سبتمبر 2026 · المسار الحالي: تطوير مهارات التواصل</p>
+        <div class="skill-row"><div class="meta"><span>حل المشكلات</span><span>85%</span></div><div class="track"><div class="fill" style="width:85%;"></div></div></div>
+        <div class="skill-row"><div class="meta"><span>المهارات الرقمية</span><span>68%</span></div><div class="track"><div class="fill" style="width:68%;"></div></div></div>
+        <div class="skill-row"><div class="meta"><span>العمل الجماعي</span><span>52%</span></div><div class="track"><div class="fill" style="width:52%;"></div></div></div>
+        <div class="skill-row"><div class="meta"><span>التواصل الفعّال</span><span>40%</span></div><div class="track"><div class="fill" style="width:40%;"></div></div></div>
+      </div>
+
+      <div class="card">
+        <h3>إنجازات موثّقة</h3>
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="stat-card" style="text-align:center;"><b>🏅</b><span>مشاركة في تحدي الابتكار</span></div>
+          <div class="stat-card" style="text-align:center;"><b>📘</b><span>إتمام المهارات الرقمية</span></div>
+          <div class="stat-card" style="text-align:center;"><b>🤝</b><span>عضو فريق تطوعي</span></div>
+          <div class="stat-card" style="text-align:center;"><b>⭐</b><span>معرض الإنجازات الشهري</span></div>
+        </div>
+        <h3>الأهداف القادمة</h3>
+        <ul style="padding-right:18px; color:var(--ink-soft); font-size:13px; margin:0;">
+          <li>إتمام برنامج التواصل الفعّال خلال أسبوعين.</li>
+          <li>الانضمام لتحدي جماعي جديد.</li>
+          <li>جلسة متابعة مع الأخصائي الاجتماعي الشهر القادم.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. DASHBOARD ==================== -->
+  <section id="dashboard" class="page-section">
+    <div class="section-head">
+      <span class="eyebrow">للأخصائيين الاجتماعيين والإدارة</span>
+      <h2>لوحة التحكم الذكية والتقييم</h2>
+      <p>متابعة المؤشرات، البحث والتصفية، وتقييم المشاريع من 100 درجة (بيانات تجريبية محفوظة محليًا).</p>
+    </div>
+
+    <div class="grid-4" id="dashStats"></div>
+
+    <div class="field-row" style="margin-bottom:16px;">
+      <div class="field" style="margin:0;">
+        <input id="searchInput" type="text" placeholder="ابحث بالاسم أو عنوان المشروع..." oninput="renderTable()">
+      </div>
+      <div class="field" style="margin:0;">
+        <select id="statusFilter" onchange="renderTable()">
+          <option value="الكل">جميع الحالات</option>
+          <option value="قيد المراجعة">قيد المراجعة</option>
+          <option value="متأهل">متأهل</option>
+          <option value="يحتاج مراجعة">يحتاج مراجعة</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>المستفيد / الفريق</th>
+            <th>المحور</th>
+            <th>المشروع / المؤشر</th>
+            <th>الدرجة</th>
+            <th>الحالة</th>
+            <th>إجراء</th>
+          </tr>
+        </thead>
+        <tbody id="dashTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<!-- Evaluation Modal -->
+<div class="modal-backdrop" id="evalModal">
+  <div class="modal">
+    <h3 style="margin-top:0; color:var(--deep);">تقييم المشروع / الحالة (من 100 درجة)</h3>
+    <p id="evalSubtitle" style="font-size:13px; color:var(--ink-soft); margin-bottom:14px;"></p>
+    <div class="field-row">
+      <div class="field"><label>الأثر الإنساني والاجتماعي (25)</label><input type="number" id="sc1" min="0" max="25" value="20"></div>
+      <div class="field"><label>الابتكار والإبداع (25)</label><input type="number" id="sc2" min="0" max="25" value="20"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>قابلية التطبيق والاستدامة (25)</label><input type="number" id="sc3" min="0" max="25" value="18"></div>
+      <div class="field"><label>جودة التوثيق الرقمي (25)</label><input type="number" id="sc4" min="0" max="25" value="22"></div>
+    </div>
+    <div class="field">
+      <label>الحالة</label>
+      <select id="evalStatus">
+        <option value="متأهل">متأهل</option>
+        <option value="قيد المراجعة">قيد المراجعة</option>
+        <option value="يحتاج مراجعة">يحتاج مراجعة</option>
+      </select>
+    </div>
+    <div style="display:flex; gap:10px; justify-content:flex-end;">
+      <button class="btn btn-outline" onclick="closeEval()">إلغاء</button>
+      <button class="btn btn-primary" onclick="saveEval()">حفظ التقييم</button>
+    </div>
+  </div>
+</div>
+
+<!-- Floating AI Assistant -->
+<button class="ai-launcher" onclick="toggleAI()" title="المساعد الذكي">✦</button>
+<div class="ai-panel" id="aiPanel">
+  <div class="ai-head">
+    <span>المساعد الذكي للتمكين</span>
+    <button onclick="toggleAI()" style="border:0; background:transparent; color:#fff; font-size:16px;">×</button>
+  </div>
+  <div class="ai-body" id="aiMessages">
+    <div class="msg bot">أهلاً بك! أنا مساعد إرشادي تجريبي. اسألني عن التقييم، المسار الشخصي، أو التحديات.</div>
+  </div>
+  <form class="ai-foot" onsubmit="sendAI(event)">
+    <input id="aiInput" type="text" placeholder="اكتب سؤالك هنا...">
+    <button class="btn btn-gold" type="submit" style="padding:7px 14px;">إرسال</button>
+  </form>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  <strong>من العزلة إلى التمكين</strong> — نموذج أولي متكامل يعمل بالكامل في ملف واحد · تحت إشراف الأخصائي الاجتماعي.
+</footer>
+
+<script>
+  const STORAGE_KEY = 'isolation_to_empowerment_v1';
+  const defaultRecords = [
+    { id: 1, name: 'أحمد. س', track: 'الخدمة الاجتماعية الرقمية', project: 'رصد انخفاض التفاعل الرقمي', score: 62, status: 'يحتاج مراجعة' },
+    { id: 2, name: 'منى. ع', track: 'الحرف اليدوية', project: 'مشروع منتجات خزفية منزلية', score: 78, status: 'قيد المراجعة' },
+    { id: 3, name: 'يوسف. ك', track: 'الخدمة الاجتماعية الرقمية', project: 'طلب دعم اجتماعي وتأهيل', score: 58, status: 'يحتاج مراجعة' },
+    { id: 4, name: 'هدى. م', track: 'الأنشطة التسابقية', project: 'إتمام المسار والتحدي الجماعي', score: 92, status: 'متأهل' },
+    { id: 5, name: 'كريم. ط', track: 'الأنشطة التسابقية', project: 'مبادرة تطوعية للشباب', score: 85, status: 'متأهل' }
+  ];
+
+  let records = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || defaultRecords;
+  let currentEvalId = null;
+
+  function saveRecords() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    renderStats();
+    renderTable();
+    const hc = document.getElementById('homeCount');
+    if (hc) hc.textContent = records.length;
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  function showPage(pageId) {
+    document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === pageId));
+    document.getElementById('navLinks').classList.remove('open');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  function toggleTeamField() {
+    const isTeam = document.getElementById('partType').value === 'فريق';
+    document.getElementById('teamField').style.display = isTeam ? 'block' : 'none';
+  }
+
+  document.getElementById('registerForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('fullName').value.trim();
+    const partType = document.getElementById('partType').value;
+    const teamName = document.getElementById('teamName').value.trim();
+    const displayName = (partType === 'فريق' && teamName) ? `${teamName} (${name})` : name;
+    const track = document.getElementById('track').value;
+    const project = document.getElementById('projectTitle').value.trim();
+
+    records.unshift({
+      id: Date.now(),
+      name: displayName,
+      track,
+      project,
+      score: 0,
+      status: 'قيد المراجعة'
+    });
+    saveRecords();
+    showToast('تم حفظ تسجيلك بنجاح! يمكنك الآن إكمال التقييم.');
+    this.reset();
+    toggleTeamField();
+    showPage('assessment');
+  });
+
+  function saveAssessment() {
+    showToast('تم حفظ إجابات التقييم وإعداد المسار المقترح.');
+    showPage('path');
+  }
+
+  function joinChallenge(title) {
+    showToast(`تم تسجيل اهتمامك بتحدي: ${title}`);
+  }
+
+  function renderStats() {
+    const total = records.length;
+    const qualified = records.filter(r => r.status === 'متأهل').length;
+    const review = records.filter(r => r.status === 'قيد المراجعة').length;
+    const scored = records.filter(r => r.score > 0);
+    const avg = scored.length ? Math.round(scored.reduce((a, b) => a + b.score, 0) / scored.length) : 0;
+
+    document.getElementById('dashStats').innerHTML = `
+      <div class="stat-card"><b>${total}</b><span>إجمالي الحالات / المشاريع</span></div>
+      <div class="stat-card"><b>${qualified}</b><span>متأهل / مكتمل</span></div>
+      <div class="stat-card"><b>${review}</b><span>قيد المراجعة</span></div>
+      <div class="stat-card"><b>${avg}/100</b><span>متوسط التقييم</span></div>
+    `;
+  }
+
+  function renderTable() {
+    const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+    const st = document.getElementById('statusFilter').value;
+    const body = document.getElementById('dashTableBody');
+
+    const filtered = records.filter(r => {
+      const matchText = !q || r.name.toLowerCase().includes(q) || r.project.toLowerCase().includes(q) || r.track.toLowerCase().includes(q);
+      const matchStatus = st === 'الكل' || r.status === st;
+      return matchText && matchStatus;
+    });
+
+    if (!filtered.length) {
+      body.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--ink-soft);">لا توجد نتائج مطابقة.</td></tr>';
+      return;
+    }
+
+    body.innerHTML = filtered.map(r => {
+      const cls = r.status === 'متأهل' ? 'ok' : (r.status === 'قيد المراجعة' ? 'watch' : 'alert');
+      return `
+        <tr>
+          <td><strong>${r.name}</strong></td>
+          <td>${r.track}</td>
+          <td>${r.project}</td>
+          <td>${r.score ? r.score + '/100' : '—'}</td>
+          <td><span class="tag ${cls}">${r.status}</span></td>
+          <td><button class="btn btn-outline" style="padding:5px 12px;font-size:12px;" onclick="openEval(${r.id})">تقييم</button></td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function openEval(id) {
+    const rec = records.find(r => r.id === id);
+    if (!rec) return;
+    currentEvalId = id;
+    document.getElementById('evalSubtitle').textContent = `${rec.name} — ${rec.project}`;
+    document.getElementById('evalStatus').value = rec.status;
+    document.getElementById('evalModal').classList.add('open');
+  }
+
+  function closeEval() {
+    document.getElementById('evalModal').classList.remove('open');
+  }
+
+  function saveEval() {
+    const rec = records.find(r => r.id === currentEvalId);
+    if (!rec) return;
+    const sum = ['sc1', 'sc2', 'sc3', 'sc4'].reduce((acc, id) => {
+      const v = Math.max(0, Math.min(25, Number(document.getElementById(id).value) || 0));
+      return acc + v;
+    }, 0);
+    rec.score = sum;
+    rec.status = document.getElementById('evalStatus').value;
+    saveRecords();
+    closeEval();
+    showToast(`تم حفظ التقييم (${sum}/100) بنجاح.`);
+  }
+
+  function toggleAI() {
+    document.getElementById('aiPanel').classList.toggle('open');
+  }
+
+  function sendAI(e) {
+    e.preventDefault();
+    const input = document.getElementById('aiInput');
+    const text = input.value.trim();
+    if (!text) return;
+    const box = document.getElementById('aiMessages');
+    box.innerHTML += `<div class="msg user">${text}</div>`;
+    input.value = '';
+
+    let reply = 'يمكنك البدء من صفحة التسجيل ثم التقييم الرقمي ليقترح لك النظام مسارًا مناسبًا.';
+    if (text.includes('تحدي')) reply = 'في صفحة التحديات يمكنك تسجيل اهتمامك بأي تحدٍ ابتكاري أو حرفي أو تطوعي.';
+    else if (text.includes('تقييم') || text.includes('درج')) reply = 'الأخصائي أو لجنة التحكيم يمكنهم فتح لوحة المؤسسات والضغط على زر "تقييم" لحساب الدرجة من 100.';
+    else if (text.includes('مسار')) reply = 'المسار الشخصي يمتد 8 أسابيع ويجمع بين التدريب، والتحدي الجماعي، ومتابعة الأخصائي الاجتماعي.';
+
+    setTimeout(() => {
+      box.innerHTML += `<div class="msg bot">${reply}</div>`;
+      box.scrollTop = box.scrollHeight;
+    }, 250);
+  }
+
+  // Initialize
+  renderStats();
+  renderTable();
+  document.getElementById('homeCount').textContent = records.length;
+</script>
+</body>
+</html>

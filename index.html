@@ -883,67 +883,6 @@
   </div>
 </div>
 
-<!-- Floating AI Assistant -->
-<button class="ai-launcher" onclick="toggleAI()" title="المساعد الذكي">✦</button>
-<div class="ai-panel" id="aiPanel">
-  <div class="ai-head">
-    <span>المساعد الذكي للتمكين</span>
-    <button onclick="toggleAI()" style="border:0; background:transparent; color:#fff; font-size:16px;">×</button>
-  </div>
-  <div class="ai-body" id="aiMessages">
-    <div class="msg bot">أهلاً بك! أنا مساعد إرشادي تجريبي. اسألني عن التقييم، المسار الشخصي، أو التحديات.</div>
-  </div>
-  <form class="ai-foot" onsubmit="sendAI(event)">
-    <input id="aiInput" type="text" placeholder="اكتب سؤالك هنا...">
-    <button class="btn btn-gold" type="submit" style="padding:7px 14px;">إرسال</button>
-  </form>
-</div>
-
-<div class="toast" id="toast"></div>
-
-<footer>
-  <strong>من العزلة إلى التمكين</strong> — نموذج أولي متكامل يعمل بالكامل في ملف واحد · تحت إشراف الأخصائي الاجتماعي.
-</footer>
-
-<script>
-  const STORAGE_KEY = 'isolation_to_empowerment_v1';
-  const defaultRecords = [
-    { id: 1, name: 'أحمد. س', track: 'الخدمة الاجتماعية الرقمية', project: 'رصد انخفاض التفاعل الرقمي', score: 62, status: 'يحتاج مراجعة' },
-    { id: 2, name: 'منى. ع', track: 'الحرف اليدوية', project: 'مشروع منتجات خزفية منزلية', score: 78, status: 'قيد المراجعة' },
-    { id: 3, name: 'يوسف. ك', track: 'الخدمة الاجتماعية الرقمية', project: 'طلب دعم اجتماعي وتأهيل', score: 58, status: 'يحتاج مراجعة' },
-    { id: 4, name: 'هدى. م', track: 'الأنشطة التسابقية', project: 'إتمام المسار والتحدي الجماعي', score: 92, status: 'متأهل' },
-    { id: 5, name: 'كريم. ط', track: 'الأنشطة التسابقية', project: 'مبادرة تطوعية للشباب', score: 85, status: 'متأهل' }
-  ];
-
-  let records = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || defaultRecords;
-  let currentEvalId = null;
-
-  function saveRecords() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-    renderStats();
-    renderTable();
-    const hc = document.getElementById('homeCount');
-    if (hc) hc.textContent = records.length;
-  }
-
-  function showToast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 2800);
-  }
-
-  function showPage(pageId) {
-    document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
-    document.getElementById(pageId).classList.add('active');
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === pageId));
-    document.getElementById('navLinks').classList.remove('open');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-
-  function toggleMenu() {
-    document.getElementById('navLinks').classList.toggle('open');
-  }
 
   function toggleTeamField() {
     const isTeam = document.getElementById('partType').value === 'فريق';

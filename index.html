@@ -1,1 +1,559 @@
-https://docs.google.com/document/d/1p_RKdhoMd97KZQfMXSOeiHHbM65ZMvij2x4aRPvWUqQ/edit?usp=drivesdk
+Code
+Complete React + Tailwind CSS source code for the Student Registration page featuring a
+full-screen university campus background image (Vanguard Academic Institute dusk plaza)
+.with a modern glassmorphic registration card
+Setup Instructions
+Save the generated university background image to your project's public/images/ .1
+.folder as university-background.png
+:Ensure Tailwind CSS and lucide-react (optional, for icons) are installed .2
+npm install lucide-react
+Place the component below in src/pages/StudentRegistration.jsx and .1
+.render it in your app
+---
+src/pages/StudentRegistration.jsx
+;"import React, { useState } from "react
+{ import
+,User
+,Mail
+,Lock
+,Eye
+,EyeOff
+,GraduationCap
+,Phone
+,IdCard
+,CheckCircle2
+,AlertCircle
+;"from "lucide-react }
+{ )(export default function StudentRegistration
+{(const [formData, setFormData] = useState
+,"" :fullName
+,"" :studentId
+,"" :email
+,"" :phone
+,"" :department
+,"" :academicYear
+,"" :password ,"" :confirmPassword
+,agreeTerms: false
+;)}
+;)const [showPassword, setShowPassword] = useState(false
+const [showConfirmPassword, setShowConfirmPassword] =
+;)useState(false
+;)}{(const [errors, setErrors] = useState
+;)const [submitted, setSubmitted] = useState(false
+[ = const departments
+,"Computer Science"
+,"Information Technology"
+,"Software Engineering"
+,"Artificial Intelligence"
+,"Business Administration"
+,"Engineering"
+;]
+[ = const academicYears
+,")Year 1 (Freshman"
+,")Year 2 (Sophomore"
+,")Year 3 (Junior"
+,")Year 4 (Senior"
+;]
+{ >= )const handleChange = (e
+;const { name, value, type, checked } = e.target
+{( >= )setFormData((prev
+,prev...
+,name]: type === "checkbox" ? checked : value[
+;))}
+{ )]if (errors[name
+;))} "" :]setErrors((prev) => ({ ...prev, [name
+}
+;}
+{ >= )( = const validate
+;}{ = const newErrors
+{ ))(if (!formData.fullName.trim ;".newErrors.fullName = "Full name is required
+}
+{ ))(if (!formData.studentId.trim
+;".newErrors.studentId = "Student ID is required
+}
+{ ))(if (!formData.email.trim
+;".newErrors.email = "Email address is required
+{ ))else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email }
+;".newErrors.email = "Enter a valid email address
+}
+{ ))(if (!formData.phone.trim
+;".newErrors.phone = "Phone number is required
+}
+{ )if (!formData.department
+;".newErrors.department = "Please select a department
+}
+{ )if (!formData.academicYear
+;".newErrors.academicYear = "Please select your academic year
+}
+{ )if (!formData.password
+;".newErrors.password = "Password is required
+{ )else if (formData.password.length < 8 }
+newErrors.password = "Password must be at least 8
+;".characters
+}
+{ )if (formData.confirmPassword !== formData.password
+;".newErrors.confirmPassword = "Passwords do not match
+}
+{ )if (!formData.agreeTerms
+newErrors.agreeTerms = "You must agree to the terms and
+;".conditions
+}
+;)setErrors(newErrors
+;return Object.keys(newErrors).length === 0
+;}
+{ >= )const handleSubmit = (e
+;)(e.preventDefault
+{ ))(if (validate
+;)setSubmitted(true ;)console.log("Student Registration Data:", formData
+}
+;}
+( return
+div<
+className="relative min-h-screen w-full bg-cover bg-center bg-
+"no-repeat flex items-center justify-center p-4 sm:p-6 lg:p-8
+{{=style
+,")'backgroundImage: "url('/images/university-background.png
+}}
+>
+}/* Dark gradient overlay for readability */{
+div className="absolute inset-0 bg-gradient-to-br from-<
+>/ "]slate-950/75 via-slate-900/65 to-blue-950/75 backdrop-blur-[2px
+}/* Main Container */{
+div className="relative z-10 w-full max-w-5xl grid grid-<
+cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden shadow-2xl border
+>"border-white/15 bg-white/10 backdrop-blur-xl
+}/* Left Branding Panel */{
+div className="lg:col-span-5 p-8 sm:p-10 flex flex-col<
+justify-between bg-gradient-to-b from-blue-950/60 to-slate-950/70
+>"text-white
+>div<
+>"div className="inline-flex items-center gap-3 mb-8<
+div className="p-2.5 rounded-xl bg-blue-500/20 border<
+>"border-blue-400/30 text-blue-300
+>/ "GraduationCap className="w-7 h-7<
+>div/<
+>div<
+>"h2 className="text-lg font-bold tracking-wide<
+Vanguard Academic Institute
+>h2/<
+>"p className="text-xs text-blue-200/80<
+Student Portal & Registration
+>p/<
+>div/<
+>div/< h1 className="text-3xl sm:text-4xl font-bold leading-<
+>"tight mb-4
+Begin Your Academic Journey
+>h1/<
+p className="text-sm sm:text-base text-slate-200/85<
+>"leading-relaxed
+Create your student account to access course
+registration, class
+schedules, grades, and campus announcements in one
+.place
+>p/<
+>div/<
+div className="mt-10 pt-6 border-t border-white/15 space-<
+>"y-3 text-sm text-slate-200/90
+>"div className="flex items-center gap-2.5<
+CheckCircle2 className="w-4 h-4 text-emerald-400<
+>/ "shrink-0
+>span>Instant access to your student dashboard</span<
+>div/<
+>"div className="flex items-center gap-2.5<
+CheckCircle2 className="w-4 h-4 text-emerald-400<
+>/ "shrink-0
+span>Secure university-grade account protection</<
+>span
+>div/<
+>"div className="flex items-center gap-2.5<
+CheckCircle2 className="w-4 h-4 text-emerald-400<
+>/ "shrink-0
+>span>Manage enrollment and transcripts online</span<
+>div/<
+>div/<
+>div/<
+}/* Right Form Panel */{
+div className="lg:col-span-7 p-6 sm:p-10 bg-slate-950/55<
+>"text-white
+( ? submitted{
+div className="h-full flex flex-col items-center<
+>"justify-center text-center py-12 div className="w-16 h-16 rounded-full bg-<
+emerald-500/20 border border-emerald-400/40 flex items-center
+>"justify-center mb-5 text-emerald-400
+>/ "CheckCircle2 className="w-9 h-9<
+>div/<
+>"h2 className="text-2xl font-bold mb-2<
+!Registration Successful
+>h2/<
+>"p className="text-slate-300 text-sm max-w-md mb-6<
+Welcome, <span className="font-semibold text-
+.>white">{formData.fullName}</span
+Your student account ({formData.studentId}) has been
+submitted
+.successfully
+>p/<
+button<
+"type="button
+{ >= )({=onClick
+;)setSubmitted(false
+{(setFormData
+,"" :fullName
+,"" :studentId
+,"" :email
+,"" :phone
+,"" :department
+,"" :academicYear
+,"" :password
+,"" :confirmPassword
+,agreeTerms: false
+;)}
+}}
+className="px-6 py-2.5 rounded-xl bg-blue-600
+"hover:bg-blue-500 transition font-medium text-sm
+>
+Register Another Student
+>button/<
+>div/<
+( : )
+form onSubmit={handleSubmit} noValidate<
+>"className="space-y-4
+>"div className="mb-6< h2 className="text-2xl font-bold">Student<
+>Registration</h2
+>"p className="text-sm text-slate-300 mt-1<
+.Fill in your details below to create your account
+>p/<
+>div/<
+}/* Row 1: Full Name & Student ID */{
+div className="grid grid-cols-1 sm:grid-cols-2<
+>"gap-4
+>div<
+label className="block text-xs font-medium text-<
+>"slate-200 mb-1.5
+Full Name
+>label/<
+>"div className="relative<
+User className="w-4 h-4 text-slate-400 absolute<
+>/ "left-3.5 top-1/2 -translate-y-1/2
+input<
+"type="text
+"name="fullName
+}value={formData.fullName
+}onChange={handleChange
+"placeholder="Ahmed Mohamed
+className="w-full pl-10 pr-4 py-2.5 rounded-xl
+bg-white/10 border border-white/15 text-sm text-white placeholder-
+slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+"focus:border-transparent
+>/
+>div/<
+( && errors.fullName{
+p className="mt-1 text-xs text-rose-400 flex<
+>"items-center gap-1
+>/ "AlertCircle className="w-3.5 h-3.5<
+}errors.fullName{
+>p/<
+})
+>div/<
+>div< label className="block text-xs font-medium text-<
+>"slate-200 mb-1.5
+Student ID
+>label/<
+>"div className="relative<
+IdCard className="w-4 h-4 text-slate-400<
+>/ "absolute left-3.5 top-1/2 -translate-y-1/2
+input<
+"type="text
+"name="studentId
+}value={formData.studentId
+}onChange={handleChange
+"placeholder="202600123
+className="w-full pl-10 pr-4 py-2.5 rounded-xl
+bg-white/10 border border-white/15 text-sm text-white placeholder-
+slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+"focus:border-transparent
+>/
+>div/<
+( && errors.studentId{
+p className="mt-1 text-xs text-rose-400 flex<
+>"items-center gap-1
+>/ "AlertCircle className="w-3.5 h-3.5<
+}errors.studentId{
+>p/<
+})
+>div/<
+>div/<
+}/* Row 2: Email & Phone */{
+div className="grid grid-cols-1 sm:grid-cols-2<
+>"gap-4
+>div<
+label className="block text-xs font-medium text-<
+>"slate-200 mb-1.5
+University Email
+>label/<
+>"div className="relative<
+Mail className="w-4 h-4 text-slate-400 absolute<
+>/ "left-3.5 top-1/2 -translate-y-1/2
+input< "type="email
+"name="email
+}value={formData.email
+}onChange={handleChange
+"placeholder="student@vanguard.edu
+className="w-full pl-10 pr-4 py-2.5 rounded-xl
+bg-white/10 border border-white/15 text-sm text-white placeholder-
+slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+"focus:border-transparent
+>/
+>div/<
+( && errors.email{
+p className="mt-1 text-xs text-rose-400 flex<
+>"items-center gap-1
+>/ "AlertCircle className="w-3.5 h-3.5<
+}errors.email{
+>p/<
+})
+>div/<
+>div<
+label className="block text-xs font-medium text-<
+>"slate-200 mb-1.5
+Phone Number
+>label/<
+>"div className="relative<
+Phone className="w-4 h-4 text-slate-400<
+>/ "absolute left-3.5 top-1/2 -translate-y-1/2
+input<
+"type="tel
+"name="phone
+}value={formData.phone
+}onChange={handleChange
+"placeholder="+20 100 000 0000
+className="w-full pl-10 pr-4 py-2.5 rounded-xl
+bg-white/10 border border-white/15 text-sm text-white placeholder-
+slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500
+"focus:border-transparent
+>/
+>div/<
+( && errors.phone{ p className="mt-1 text-xs text-rose-400 flex<
+>"items-center gap-1
+>/ "AlertCircle className="w-3.5 h-3.5<
+}errors.phone{
+>p/<
+})
+>div/<
+>div/<
+}/* Row 3: Department & Academic Year */{
+div className="grid grid-cols-1 sm:grid-cols-2<
+>"gap-4
+>div<
+label className="block text-xs font-medium text-<
+>"slate-200 mb-1.5
+Department
+>label/<
+select<
+"name="department
+}value={formData.department
+}onChange={handleChange
+className="w-full px-3.5 py-2.5 rounded-xl bg-
+slate-900/90 border border-white/15 text-sm text-white
+focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-
+"transparent
+>
+>option value="">Select department</option<
+( >= )departments.map((dept{
+>}option key={dept} value={dept<
+}dept{
+>option/<
+}))
+>select/<
+( && errors.department{
+p className="mt-1 text-xs text-rose-400 flex<
+>"items-center gap-1
+>/ "AlertCircle className="w-3.5 h-3.5<
+}errors.department{
+>p/<
+})
+>div/< >div<
+label className="block text-xs font-medium text-<
+>"slate-200 mb-1.5
+Academic Year
+>label/<
+select<
+"name="academicYear
+}value={formData.academicYear
+}onChange={handleChange
+className="w-full px-3.5 py-2.5 rounded-xl bg-
+slate-900/90 border border-white/15 text-sm text-white
+focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-
+"transparent
+>
+>option value="">Select year</option<
+( >= )academicYears.map((year{
+>}option key={year} value={year<
+}year{
+>option/<
+}))
+>select/<
+( && errors.academicYear{
+p className="mt-1 text-xs text-rose-400 flex<
+>"items-center gap-1
+>/ "AlertCircle className="w-3.5 h-3.5<
+}errors.academicYear{
+>p/<
+})
+>div/<
+>div/<
+}/* Row 4: Password & Confirm Password */{
+div className="grid grid-cols-1 sm:grid-cols-2<
+>"gap-4
+>div<
+label className="block text-xs font-medium text-<
+>"slate-200 mb-1.5
+Password
+>label/<
+>"div className="relative< Lock className="w-4 h-4 text-slate-400 absolute<
+>/ "left-3.5 top-1/2 -translate-y-1/2
+input<
+}"type={showPassword ? "text" : "password
+"name="password
+}value={formData.password
+}onChange={handleChange
+"placeholder="Min. 8 characters
+className="w-full pl-10 pr-10 py-2.5 rounded-
+xl bg-white/10 border border-white/15 text-sm text-white
+placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-
+"blue-500 focus:border-transparent
+>/
+button<
+"type="button
+onClick={() => setShowPassword((prev) => !
+})prev
+className="absolute right-3 top-1/2
+"-translate-y-1/2 text-slate-400 hover:text-white
+"aria-label="Toggle password visibility
+>
+( ? showPassword{
+>/ "EyeOff className="w-4 h-4<
+( : )
+>/ "Eye className="w-4 h-4<
+})
+>button/<
+>div/<
+( && errors.password{
+p className="mt-1 text-xs text-rose-400 flex<
+>"items-center gap-1
+>/ "AlertCircle className="w-3.5 h-3.5<
+}errors.password{
+>p/<
+})
+>div/<
+>div<
+label className="block text-xs font-medium text-<
+>"slate-200 mb-1.5
+Confirm Password >label/<
+>"div className="relative<
+Lock className="w-4 h-4 text-slate-400 absolute<
+>/ "left-3.5 top-1/2 -translate-y-1/2
+input<
+type={showConfirmPassword ? "text" :
+}""password
+"name="confirmPassword
+}value={formData.confirmPassword
+}onChange={handleChange
+"placeholder="Re-enter password
+className="w-full pl-10 pr-10 py-2.5 rounded-
+xl bg-white/10 border border-white/15 text-sm text-white
+placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-
+"blue-500 focus:border-transparent
+>/
+button<
+"type="button
+onClick={() => setShowConfirmPassword((prev)
+})=> !prev
+className="absolute right-3 top-1/2
+"-translate-y-1/2 text-slate-400 hover:text-white
+aria-label="Toggle confirm password
+"visibility
+>
+( ? showConfirmPassword{
+>/ "EyeOff className="w-4 h-4<
+( : )
+>/ "Eye className="w-4 h-4<
+})
+>button/<
+>div/<
+( && errors.confirmPassword{
+p className="mt-1 text-xs text-rose-400 flex<
+>"items-center gap-1
+>/ "AlertCircle className="w-3.5 h-3.5<
+}errors.confirmPassword{
+>p/<
+})
+>div/<
+>div/< }/* Terms Checkbox */{
+>div<
+label className="flex items-start gap-2.5 cursor-<
+>"pointer text-xs text-slate-300
+input<
+"type="checkbox
+"name="agreeTerms
+}checked={formData.agreeTerms
+}onChange={handleChange
+className="mt-0.5 rounded border-white/30 bg-
+"white/10 text-blue-600 focus:ring-blue-500
+>/
+>span<
+I confirm that the information provided is
+accurate and I
+}" "{agree to the university's
+a<
+"href="#terms
+className="text-blue-400 hover:underline font-
+"medium
+>
+Terms of Service
+}" "{>a/<
+}" "{and
+a<
+"href="#privacy
+className="text-blue-400 hover:underline font-
+"medium
+>
+Privacy Policy
+>a/<
+.
+>span/<
+>label/<
+( && errors.agreeTerms{
+p className="mt-1 text-xs text-rose-400 flex<
+>"items-center gap-1
+>/ "AlertCircle className="w-3.5 h-3.5<
+}errors.agreeTerms{
+>p/< })
+>div/<
+}/* Submit Button */{
+button<
+"type="submit
+className="w-full py-3 rounded-xl bg-gradient-to-r
+from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500
+text-white font-semibold text-sm shadow-lg shadow-blue-900/40
+"transition duration-200 cursor-pointer
+>
+Create Student Account
+>button/<
+p className="text-center text-xs text-slate-300<
+>"pt-2
+}" "{?Already have an account
+a<
+"href="#login
+className="text-blue-400 hover:underline font-
+"medium
+>
+Sign in here
+>a/<
+>p/<
+>form/<
+})
+>div/<
+>div/<
+>div/<
+;)
+}

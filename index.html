@@ -1,132 +1,224 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b1728">
-  <title>هويتي الرقمية | نموذج تجريبي</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="#" data-page="home">
-        <span class="brand-mark">هـ</span>
-        <span><b>هويتي الرقمية</b><small>منصة الخدمات الوطنية الموحدة</small></span>
-      </a>
-      <div class="side-label">القائمة الرئيسية</div>
-      <nav class="nav">
-        <button class="nav-link active" data-page="home"><span>⌂</span> الرئيسية</button>
-        <button class="nav-link" data-page="verify"><span>◎</span> التحقق التجريبي</button>
-        <button class="nav-link" data-page="profile"><span>▤</span> ملفي الرقمي</button>
-        <button class="nav-link" data-page="family"><span>♧</span> ملف الأسرة</button>
-        <button class="nav-link" data-page="legal"><span>⚖</span> الحالة القانونية</button>
-        <button class="nav-link" data-page="services"><span>▦</span> الجهات والخدمات</button>
-      </nav>
-      <div class="sidebar-note">
-        <span class="note-icon">ⓘ</span>
-        <b>نسخة تجريبية</b>
-        <p>لا تتصل هذه المنصة بأي جهة حكومية ولا تصدر مستندات رسمية.</p>
-      </div>
-      <div class="side-bottom"><span class="online-dot"></span> وضع العرض التجريبي</div>
-    </aside>
-
-    <main class="main">
-      <header class="topbar">
-        <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">☰</button>
-        <div><span class="eyebrow">بوابتك الرقمية</span><h1 id="pageTitle">الرئيسية</h1></div>
-        <div class="top-actions"><span class="demo-pill">● تجربة تفاعلية</span><div class="avatar">م</div></div>
-      </header>
-
-      <section class="page active" id="page-home">
-        <div class="hero">
-          <div class="hero-copy">
-            <span class="hero-kicker">منصة رقمية تجريبية</span>
-            <h2>كل بياناتك وخدماتك<br><em>في مساحة رقمية واحدة</em></h2>
-            <p>تصور أولي لهوية رقمية موحدة تساعد المستخدم على استعراض ملفه وبيانات أسرته ومتابعة الخدمات الافتراضية.</p>
-            <div class="hero-actions"><button class="btn primary" data-go="verify">ابدأ التحقق التجريبي <span>←</span></button><button class="btn ghost" data-go="profile">استعراض الملف الرقمي</button></div>
-          </div>
-          <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="id-card"><div class="id-top"><span class="mini-mark">هـ</span><span>الهوية الرقمية</span><b>DEMO</b></div><div class="id-person"><div class="id-avatar">م</div><div><small>ملف تجريبي</small><strong>مستخدم المنصة</strong><span>رقم مرجعي: DEMO-2026</span></div></div><div class="id-lines"><i></i><i></i><i></i></div><div class="id-foot"><span>EGYPT • DIGITAL PROFILE</span><span>✦</span></div></div><div class="float-chip chip-a">✓ تحقق تجريبي</div><div class="float-chip chip-b">بياناتك في مكان واحد</div></div>
-        </div>
-        <div class="section-heading"><div><span class="eyebrow">نظرة عامة</span><h3>مساحة العمل الرقمية</h3></div><span class="muted">جميع البيانات المعروضة افتراضية</span></div>
-        <div class="stats-grid">
-          <article class="stat-card"><span class="stat-icon blue">▤</span><div><small>الملف الشخصي</small><strong>جاهز للتجربة</strong><small class="positive">يمكنك إدخال بيانات اختبار</small></div></article>
-          <article class="stat-card"><span class="stat-icon violet">♧</span><div><small>أفراد الأسرة</small><strong id="familyCount">0</strong><small>سجلات تجريبية</small></div></article>
-          <article class="stat-card"><span class="stat-icon amber">▦</span><div><small>الخدمات المتاحة</small><strong>08</strong><small>خدمات افتراضية</small></div></article>
-        </div>
-        <div class="section-heading"><div><span class="eyebrow">ابدأ من هنا</span><h3>أقسام المنصة</h3></div></div>
-        <div class="feature-grid">
-          <button class="feature-card" data-go="verify"><span class="feature-icon">◎</span><b>التحقق التجريبي</b><small>محاكاة خطوات التحقق من الهوية</small><span class="card-arrow">←</span></button>
-          <button class="feature-card" data-go="profile"><span class="feature-icon">▤</span><b>ملفي الرقمي</b><small>استعراض وتعديل بيانات اختبار</small><span class="card-arrow">←</span></button>
-          <button class="feature-card" data-go="family"><span class="feature-icon">♧</span><b>ملف الأسرة</b><small>إضافة روابط قرابة افتراضية</small><span class="card-arrow">←</span></button>
-          <button class="feature-card" data-go="services"><span class="feature-icon">▦</span><b>الجهات والخدمات</b><small>استعراض نماذج الخدمات الوطنية</small><span class="card-arrow">←</span></button>
-        </div>
-      </section>
-
-      <section class="page" id="page-verify">
-        <div class="page-intro"><span class="eyebrow">خطوة الأمان</span><h2>التحقق التجريبي من الهوية</h2><p>هذه محاكاة لشرح تجربة المستخدم فقط. لا يتم إنشاء بصمة حيوية أو حفظ بيانات بيومترية.</p></div>
-        <div class="notice"><b>تنبيه الخصوصية</b><span>لا تستخدم صورة أو بيانات حقيقية. معاينة الكاميرا اختيارية ومحلية ولا يتم رفعها أو حفظها.</span></div>
-        <div class="verify-grid">
-          <article class="verify-card"><div class="verify-symbol">◉</div><span class="step-tag">الخطوة 01</span><h3>معاينة الوجه</h3><p>يمكن فتح الكاميرا لمعاينة محلية مؤقتة، أو تخطيها في العرض التجريبي.</p><video id="cameraPreview" autoplay muted playsinline hidden></video><div class="camera-placeholder" id="cameraPlaceholder">◉<small>لا توجد معاينة نشطة</small></div><div class="button-row"><button class="btn primary small" id="cameraStart">تشغيل الكاميرا</button><button class="btn light small" id="cameraStop">إيقاف</button></div><button class="text-button complete-step" data-step="face">تخطي وإكمال المحاكاة</button></article>
-          <article class="verify-card"><div class="verify-symbol eye">◎</div><span class="step-tag">الخطوة 02</span><h3>محاكاة فحص العين</h3><p>واجهة توضيحية فقط؛ لا يتم فحص العين أو تحليلها فعليًا.</p><div class="scan-visual"><span>◎</span><i></i></div><button class="btn primary full complete-step" data-step="eye">تنفيذ المحاكاة</button></article>
-          <article class="verify-card"><div class="verify-symbol finger">≋</div><span class="step-tag">الخطوة 03</span><h3>محاكاة بصمة الإصبع</h3><p>المتصفح لا يقرأ البصمة الخام من مستشعر الهاتف في هذا النموذج.</p><div class="finger-visual">≋</div><button class="btn primary full complete-step" data-step="finger">تنفيذ المحاكاة</button></article>
-        </div>
-        <div class="progress-panel"><div class="progress-head"><b>تقدم التحقق</b><span id="verifyProgressText">0 من 3 مكتملة</span></div><div class="progress-track"><i id="verifyProgress"></i></div><div class="progress-foot"><span id="verifyStatus">أكمل الخطوات التجريبية للمتابعة.</span><button class="btn primary" id="continueProfile" disabled>الانتقال إلى ملفي الرقمي ←</button></div></div>
-      </section>
-
-      <section class="page" id="page-profile">
-        <div class="page-intro"><span class="eyebrow">المعلومات الشخصية</span><h2>ملفي الوطني الرقمي</h2><p>أدخل بيانات افتراضية فقط. الحقول الحساسة اختيارية ولا تحفظ في المتصفح.</p></div>
-        <div class="notice"><b>بيانات اختبار فقط</b><span>لا تدخل رقمك القومي الحقيقي أو عنوانك أو أي معلومات شخصية حساسة.</span></div>
-        <form class="form-card" id="profileForm">
-          <div class="form-title"><span class="feature-icon">▤</span><div><h3>البيانات الأساسية</h3><small>يمكنك ترك أي حقل غير مناسب فارغًا.</small></div></div>
-          <div class="form-grid">
-            <label>الاسم التجريبي<input name="fullName" placeholder="مثال: محمد أحمد" maxlength="60"></label>
-            <label>رقم مرجعي وهمي<input name="demoId" placeholder="مثال: DEMO-12345" maxlength="20"></label>
-            <label>تاريخ الميلاد<input name="birthDate" type="date"></label>
-            <label>النوع<select name="gender"><option value="">اختر</option><option>ذكر</option><option>أنثى</option><option>أفضل عدم الإفصاح</option></select></label>
-            <label>الجنسية<select name="nationality"><option value="">اختر</option><option>مصري</option><option>أخرى</option><option>أفضل عدم الإفصاح</option></select></label>
-            <label>المحافظة<input name="governorate" placeholder="محافظة افتراضية"></label>
-            <label>الحالة الاجتماعية<select name="marital"><option value="">اختر</option><option>أعزب</option><option>متزوج</option><option>مطلق</option><option>أرمل</option><option>أفضل عدم الإفصاح</option></select></label>
-            <label>الحالة الوظيفية<input name="work" placeholder="مثال: طالب / موظف"></label>
-            <label>المؤهل الدراسي<input name="education" placeholder="المؤهل الدراسي"></label>
-            <label>الديانة (اختياري)<select name="religion"><option value="">بدون تحديد</option><option>مسلم</option><option>مسيحي</option><option>أخرى</option><option>أفضل عدم الإفصاح</option></select></label>
-          </div>
-          <div class="form-actions"><span class="muted">يتم الاحتفاظ بالحقول غير الحساسة محليًا كتجربة.</span><button class="btn primary" type="submit">حفظ بيانات الاختبار</button></div>
-          <p class="form-feedback" id="profileFeedback" role="status"></p>
-        </form>
-      </section>
-
-      <section class="page" id="page-family">
-        <div class="page-intro"><span class="eyebrow">الروابط العائلية</span><h2>ملف الأسرة</h2><p>أنشئ شجرة عائلة توضيحية باستخدام أسماء وسجلات افتراضية فقط.</p></div>
-        <div class="family-layout">
-          <form class="form-card family-form" id="familyForm"><div class="form-title"><span class="feature-icon">＋</span><div><h3>إضافة فرد تجريبي</h3><small>لا تستخدم بيانات أفراد حقيقيين.</small></div></div><label>الاسم الافتراضي<input name="name" required placeholder="اسم تجريبي" maxlength="50"></label><label>صلة القرابة<select name="relation" required><option value="">اختر صلة القرابة</option><option>الأب</option><option>الأم</option><option>الزوج / الزوجة</option><option>ابن / ابنة</option><option>أخ / أخت</option><option>قريب آخر</option></select></label><label>معرّف اختبار اختياري<input name="ref" placeholder="FAMILY-001" maxlength="20"></label><button class="btn primary full" type="submit">إضافة إلى شجرة الأسرة</button></form>
-          <div class="family-tree-card"><div class="tree-head"><div><h3>شجرة الأسرة التجريبية</h3><small>العلاقات المضافة على هذا الجهاز</small></div><span class="count-badge" id="familyBadge">0 أفراد</span></div><div class="tree-root"><span class="tree-avatar">م</span><b>صاحب الملف التجريبي</b><small>الحساب الرئيسي</small></div><div class="tree-connector"></div><div class="family-list" id="familyList"><div class="empty-state">لم تتم إضافة أفراد بعد.<br>استخدم النموذج لإضافة سجلات تجريبية.</div></div></div>
-        </div>
-      </section>
-
-      <section class="page" id="page-legal">
-        <div class="page-intro"><span class="eyebrow">قسم الاستعلامات</span><h2>الحالة القانونية</h2><p>صفحة توضيحية لعرض حالة طلب استعلام افتراضي، وليست نتيجة بحث في سجلات رسمية.</p></div>
-        <div class="legal-card"><div class="legal-icon">⚖</div><div><span class="status-label">حالة الاستعلام</span><h3 id="legalStatus">لم يتم إجراء استعلام</h3><p id="legalDescription">لا توجد أي صلة إلكترونية بالنيابة العامة أو المحاكم أو قواعد البيانات الرسمية.</p></div></div>
-        <div class="notice"><b>مهم</b><span>لا يمكن لهذا النموذج تحديد وجود أحكام أو قضايا، ولا يصدر شهادة صحيفة حالة جنائية أو أي مستند قانوني.</span></div>
-        <button class="btn primary" id="legalDemo">عرض حالة تجريبية</button>
-      </section>
-
-      <section class="page" id="page-services">
-        <div class="page-intro"><span class="eyebrow">دليل المنصة</span><h2>الجهات والخدمات الوطنية</h2><p>نماذج استرشادية لخدمات يمكن تصورها داخل منصة موحدة مستقبلًا، دون أي ربط فعلي.</p></div>
-        <div class="service-grid">
-          <article class="service-card"><span class="service-icon">▣</span><div><h3>الأحوال المدنية</h3><p>نموذج طلب بيانات أو مستند مدني.</p><span class="service-state">خدمة تجريبية</span></div><button data-service="الأحوال المدنية">عرض التفاصيل ←</button></article>
-          <article class="service-card"><span class="service-icon">⚖</span><div><h3>النيابة العامة</h3><p>نموذج متابعة طلب استعلام افتراضي.</p><span class="service-state">خدمة تجريبية</span></div><button data-service="النيابة العامة">عرض التفاصيل ←</button></article>
-          <article class="service-card"><span class="service-icon">§</span><div><h3>المحاكم</h3><p>تصور لمتابعة طلبات وخدمات قضائية.</p><span class="service-state">خدمة تجريبية</span></div><button data-service="المحاكم">عرض التفاصيل ←</button></article>
-          <article class="service-card"><span class="service-icon">▤</span><div><h3>الخدمات التعليمية</h3><p>نموذج طلب إفادة أو بيان تعليمي.</p><span class="service-state">خدمة تجريبية</span></div><button data-service="الخدمات التعليمية">عرض التفاصيل ←</button></article>
-          <article class="service-card"><span class="service-icon">✚</span><div><h3>الخدمات الصحية</h3><p>تصور لطلب أو متابعة خدمة صحية.</p><span class="service-state">خدمة تجريبية</span></div><button data-service="الخدمات الصحية">عرض التفاصيل ←</button></article>
-          <article class="service-card"><span class="service-icon">⌂</span><div><h3>الخدمات الحكومية</h3><p>دليل افتراضي للخدمات العامة.</p><span class="service-state">خدمة تجريبية</span></div><button data-service="الخدمات الحكومية">عرض التفاصيل ←</button></article>
-        </div>
-      </section>
-
-      <footer class="footer"><span>هويتي الرقمية © 2026 — نموذج واجهات تجريبي</span><span>غير تابع لأي جهة حكومية • لا توجد معاملات حقيقية</span></footer>
-    </main>
-  </div>
-  <div class="toast" id="toast" role="status"></div>
-  <script src="script.js"></script>
-</body>
-</html>
+\&lt;\!DOCTYPE html\&gt;  
+\&lt;html lang="ar" dir="rtl"\&gt;  
+\&lt;head\&gt;  
+ \&lt;meta charset="UTF-8" /\&gt;  
+ \&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /\&gt;  
+ \&lt;title\&gt;منصة هويتي الرقمية\&lt;/title\&gt;  
+ \&lt;link rel="stylesheet" href="style.css" /\&gt;  
+\&lt;/head\&gt;  
+\&lt;body\&gt;  
+ \&lt;div class="app-shell"\&gt;  
+ \&lt;\!-- الشريط العلوي --\&gt;  
+ \&lt;header class="topbar"\&gt;  
+ \&lt;div class="brand"\&gt;  
+ \&lt;div class="brand-icon" aria-hidden="true"\&gt;ID\&lt;/div\&gt;  
+ \&lt;div\&gt;  
+ \&lt;h1\&gt;منصة هويتي الرقمية\&lt;/h1\&gt;  
+ \&lt;p class="subtitle"\&gt;بوابة البيانات، الحالة القانونية، العائلة، والتحقق البيومتري الآمن\&lt;/p\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;/div\&gt;  
+  
+ \&lt;\!-- حساب المسؤول الشخصي --\&gt;  
+ \&lt;div class="admin-badge" id="adminBadgeBtn" title="عرض حساب المسؤول الشخصي"\&gt;  
+ \&lt;div class="admin-avatar"\&gt;ع\&lt;/div\&gt;  
+ \&lt;div class="admin-meta"\&gt;  
+ \&lt;strong id="adminNameTop"\&gt;عبد الله سعيد\&lt;/strong\&gt;  
+ \&lt;span\&gt;مسؤول النظام الشخصي\&lt;/span\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;span class="status-dot online" title="متصل"\&gt;\&lt;/span\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;/header\&gt;  
+  
+ \&lt;\!-- المحتوى الرئيسي --\&gt;  
+ \&lt;div class="main-layout"\&gt;  
+ \&lt;\!-- القائمة الجانبية --\&gt;  
+ \&lt;nav class="sidebar" aria-label="القائمة الرئيسية"\&gt;  
+ \&lt;button class="nav-item active" data-tab="dashboard"\&gt;لوحة البيانات\&lt;/button\&gt;  
+ \&lt;button class="nav-item" data-tab="legal"\&gt;الحالة القانونية\&lt;/button\&gt;  
+ \&lt;button class="nav-item" data-tab="family"\&gt;ملف العائلة\&lt;/button\&gt;  
+ \&lt;button class="nav-item" data-tab="face-auth"\&gt;بصمة الوجه\&lt;/button\&gt;  
+ \&lt;button class="nav-item" data-tab="finger-auth"\&gt;بصمة الإصبع\&lt;/button\&gt;  
+ \&lt;button class="nav-item" data-tab="admin"\&gt;حساب المسؤول\&lt;/button\&gt;  
+ \&lt;/nav\&gt;  
+  
+ \&lt;\!-- منطقة العرض --\&gt;  
+ \&lt;main class="content"\&gt;  
+ \&lt;\!-- 1. لوحة البيانات --\&gt;  
+ \&lt;section class="tab-panel active" id="tab-dashboard"\&gt;  
+ \&lt;div class="section-head"\&gt;  
+ \&lt;h2\&gt;نظرة عامة على الهوية الرقمية\&lt;/h2\&gt;  
+ \&lt;span class="badge verified" id="overallVerifyBadge"\&gt;قيد التحقق البيومتري\&lt;/span\&gt;  
+ \&lt;/div\&gt;  
+  
+ \&lt;div class="stats-grid"\&gt;  
+ \&lt;div class="card stat-card"\&gt;  
+ \&lt;span class="stat-label"\&gt;حالة الهوية\&lt;/span\&gt;  
+ \&lt;strong class="stat-value"\&gt;نشطة وموثقة\&lt;/strong\&gt;  
+ \&lt;span class="stat-note"\&gt;سارية حتى 2030/12/31\&lt;/span\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;div class="card stat-card"\&gt;  
+ \&lt;span class="stat-label"\&gt;الحالة القانونية\&lt;/span\&gt;  
+ \&lt;strong class="stat-value text-success"\&gt;سليمة\&lt;/strong\&gt;  
+ \&lt;span class="stat-note"\&gt;لا توجد قيود أو مخالفات مسجلة\&lt;/span\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;div class="card stat-card"\&gt;  
+ \&lt;span class="stat-label"\&gt;أفراد العائلة\&lt;/span\&gt;  
+ \&lt;strong class="stat-value" id="familyCountStat"\&gt;4 أفراد\&lt;/strong\&gt;  
+ \&lt;span class="stat-note"\&gt;مرتبطون بملف الأسرة الموحد\&lt;/span\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;div class="card stat-card"\&gt;  
+ \&lt;span class="stat-label"\&gt;التحقق البيومتري\&lt;/span\&gt;  
+ \&lt;strong class="stat-value" id="bioStatusStat"\&gt;جزئي\&lt;/strong\&gt;  
+ \&lt;span class="stat-note"\&gt;الوجه والإصبع (تجريبي محلي)\&lt;/span\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;/div\&gt;  
+  
+ \&lt;div class="grid-2"\&gt;  
+ \&lt;div class="card"\&gt;  
+ \&lt;h3\&gt;البيانات الأساسية\&lt;/h3\&gt;  
+ \&lt;dl class="info-list"\&gt;  
+ \&lt;div\&gt;\&lt;dt\&gt;الاسم الكامل:\&lt;/dt\&gt;\&lt;dd\&gt;عبد الله سعيد\&lt;/dd\&gt;\&lt;/div\&gt;  
+ \&lt;div\&gt;\&lt;dt\&gt;رقم الهوية الرقمية:\&lt;/dt\&gt;\&lt;dd\&gt;EG-ID-2026-009481\&lt;/dd\&gt;\&lt;/div\&gt;  
+ \&lt;div\&gt;\&lt;dt\&gt;تاريخ الميلاد:\&lt;/dt\&gt;\&lt;dd\&gt;1995/04/12\&lt;/dd\&gt;\&lt;/div\&gt;  
+ \&lt;div\&gt;\&lt;dt\&gt;المحافظة / المدينة:\&lt;/dt\&gt;\&lt;dd\&gt;الإسكندرية، مصر\&lt;/dd\&gt;\&lt;/div\&gt;  
+ \&lt;div\&gt;\&lt;dt\&gt;البريد الإلكتروني:\&lt;/dt\&gt;\&lt;dd\&gt;saiedel950@gmail.com\&lt;/dd\&gt;\&lt;/div\&gt;  
+ \&lt;/dl\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;div class="card"\&gt;  
+ \&lt;h3\&gt;ملخص الأمان والخصوصية\&lt;/h3\&gt;  
+ \&lt;ul class="clean-list"\&gt;  
+ \&lt;li\&gt;تتم معاينة الكاميرا محلياً داخل المتصفح فقط بإذنك.\&lt;/li\&gt;  
+ \&lt;li\&gt;لا يتم حفظ أي قوالب أو صور بيومترية على الخوادم.\&lt;/li\&gt;  
+ \&lt;li\&gt;جميع التعديلات تظهر في سجل المسؤول الشخصي.\&lt;/li\&gt;  
+ \&lt;/ul\&gt;  
+ \&lt;div class="actions-row"\&gt;  
+ \&lt;button class="btn primary" data-go="face-auth"\&gt;بدء بصمة الوجه\&lt;/button\&gt;  
+ \&lt;button class="btn secondary" data-go="finger-auth"\&gt;بدء بصمة الإصبع\&lt;/button\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;/section\&gt;  
+  
+ \&lt;\!-- 2. الحالة القانونية --\&gt;  
+ \&lt;section class="tab-panel" id="tab-legal"\&gt;  
+ \&lt;div class="section-head"\&gt;  
+ \&lt;h2\&gt;الحالة القانونية والسجلات الرسمية\&lt;/h2\&gt;  
+ \&lt;span class="badge verified"\&gt;مطابق وسليم\&lt;/span\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;div class="card"\&gt;  
+ \&lt;div class="table-wrap"\&gt;  
+ \&lt;table\&gt;  
+ \&lt;thead\&gt;  
+ \&lt;tr\&gt;  
+ \&lt;th\&gt;الجهة / السجل\&lt;/th\&gt;  
+ \&lt;th\&gt;رقم المرجع\&lt;/th\&gt;  
+ \&lt;th\&gt;آخر تحديث\&lt;/th\&gt;  
+ \&lt;th\&gt;الحالة\&lt;/th\&gt;  
+ \&lt;/tr\&gt;  
+ \&lt;/thead\&gt;  
+ \&lt;tbody id="legalTableBody"\&gt;\&lt;/tbody\&gt;  
+ \&lt;/table\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;/section\&gt;  
+  
+ \&lt;\!-- 3. ملف العائلة --\&gt;  
+ \&lt;section class="tab-panel" id="tab-family"\&gt;  
+ \&lt;div class="section-head"\&gt;  
+ \&lt;h2\&gt;ملف العائلة الموحد\&lt;/h2\&gt;  
+ \&lt;button class="btn primary" id="addFamilyBtn"\&gt;+ إضافة فرد (تجريبي)\&lt;/button\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;div class="card"\&gt;  
+ \&lt;div class="family-grid" id="familyGrid"\&gt;\&lt;/div\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;/section\&gt;  
+  
+ \&lt;\!-- 4. التحقق البيومتري للوجه --\&gt;  
+ \&lt;section class="tab-panel" id="tab-face-auth"\&gt;  
+ \&lt;div class="section-head"\&gt;  
+ \&lt;h2\&gt;التحقق البيومتري ببصمة الوجه\&lt;/h2\&gt;  
+ \&lt;span class="badge" id="faceStatusBadge"\&gt;غير متحقق\&lt;/span\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;div class="card bio-card"\&gt;  
+ \&lt;p class="muted"\&gt;  
+ تعتمد هذه الواجهة على معاينة الكاميرا المحلية بإذن المستخدم، مع محاكاة لمسح الوجه والعين دون استخراج أو تخزين أي بيانات بيومترية.  
+ \&lt;/p\&gt;  
+ \&lt;div class="face-viewport"\&gt;  
+ \&lt;video id="faceVideo" autoplay playsinline muted\&gt;\&lt;/video\&gt;  
+ \&lt;div class="face-overlay" id="faceOverlay"\&gt;  
+ \&lt;div class="scan-frame"\&gt;\&lt;/div\&gt;  
+ \&lt;div class="scan-line" id="faceScanLine"\&gt;\&lt;/div\&gt;  
+ \&lt;span class="overlay-hint" id="faceHint"\&gt;اضغط "تشغيل الكاميرا" أو "محاكاة المسح"\&lt;/span\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;div class="progress-bar"\&gt;\&lt;div class="progress-fill" id="faceProgress"\&gt;\&lt;/div\&gt;\&lt;/div\&gt;  
+ \&lt;div class="actions-row center"\&gt;  
+ \&lt;button class="btn secondary" id="startCameraBtn"\&gt;تشغيل الكاميرا\&lt;/button\&gt;  
+ \&lt;button class="btn primary" id="scanFaceBtn"\&gt;بدء مسح الوجه والعين\&lt;/button\&gt;  
+ \&lt;button class="btn danger" id="stopCameraBtn"\&gt;إيقاف الكاميرا\&lt;/button\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;/section\&gt;  
+  
+ \&lt;\!-- 5. التحقق البيومتري للبصمة --\&gt;  
+ \&lt;section class="tab-panel" id="tab-finger-auth"\&gt;  
+ \&lt;div class="section-head"\&gt;  
+ \&lt;h2\&gt;التحقق البيومتري ببصمة الإصبع\&lt;/h2\&gt;  
+ \&lt;span class="badge" id="fingerStatusBadge"\&gt;غير متحقق\&lt;/span\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;div class="card bio-card center-col"\&gt;  
+ \&lt;p class="muted"\&gt;  
+ واجهة تفاعلية رمزية آمنة تحاكي مستشعر بصمة الإصبع دون حفظ أي قوالب بيومترية.  
+ \&lt;/p\&gt;  
+ \&lt;button class="fingerprint-pad" id="fingerprintPad" aria-label="مستشعر بصمة الإصبع"\&gt;  
+ \&lt;span class="fp-ring"\&gt;\&lt;/span\&gt;  
+ \&lt;span class="fp-icon"\&gt;✋\&lt;/span\&gt;  
+ \&lt;span class="fp-text" id="fpText"\&gt;اضغط للتحقق بالبصمة\&lt;/span\&gt;  
+ \&lt;/button\&gt;  
+ \&lt;div class="progress-bar"\&gt;\&lt;div class="progress-fill" id="fingerProgress"\&gt;\&lt;/div\&gt;\&lt;/div\&gt;  
+ \&lt;p class="stat-note" id="fingerNote"\&gt;جاهز للمسح التجريبي\&lt;/p\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;/section\&gt;  
+  
+ \&lt;\!-- 6. حساب المسؤول الشخصي --\&gt;  
+ \&lt;section class="tab-panel" id="tab-admin"\&gt;  
+ \&lt;div class="section-head"\&gt;  
+ \&lt;h2\&gt;حساب المسؤول الشخصي\&lt;/h2\&gt;  
+ \&lt;span class="badge verified"\&gt;صلاحيات كاملة\&lt;/span\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;div class="grid-2"\&gt;  
+ \&lt;div class="card"\&gt;  
+ \&lt;div class="profile-head"\&gt;  
+ \&lt;div class="admin-avatar lg"\&gt;ع\&lt;/div\&gt;  
+ \&lt;div\&gt;  
+ \&lt;h3\&gt;عبد الله سعيد\&lt;/h3\&gt;  
+ \&lt;p class="muted"\&gt;مسؤول النظام الشخصي — saiedel950@gmail.com\&lt;/p\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;dl class="info-list"\&gt;  
+ \&lt;div\&gt;\&lt;dt\&gt;مستوى الوصول:\&lt;/dt\&gt;\&lt;dd\&gt;مالك الهوية والمسؤول الأعلى\&lt;/dd\&gt;\&lt;/div\&gt;  
+ \&lt;div\&gt;\&lt;dt\&gt;التحقق الثنائي:\&lt;/dt\&gt;\&lt;dd\&gt;مفعل (بيومتري تجريبي)\&lt;/dd\&gt;\&lt;/div\&gt;  
+ \&lt;div\&gt;\&lt;dt\&gt;آخر تسجيل دخول:\&lt;/dt\&gt;\&lt;dd id="lastLoginText"\&gt;اليوم\&lt;/dd\&gt;\&lt;/div\&gt;  
+ \&lt;/dl\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;div class="card"\&gt;  
+ \&lt;h3\&gt;سجل النشاط الأخير\&lt;/h3\&gt;  
+ \&lt;ul class="audit-list" id="auditList"\&gt;\&lt;/ul\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;/div\&gt;  
+ \&lt;/section\&gt;  
+ \&lt;/main\&gt;  
+ \&lt;/div\&gt;  
+  
+ \&lt;\!-- التذييل --\&gt;  
+ \&lt;footer class="footer"\&gt;  
+ \&lt;p\&gt;© 2026 منصة هويتي الرقمية — نموذج عرض تفاعلي آمن للبيانات والخصوصية.\&lt;/p\&gt;  
+ \&lt;/footer\&gt;  
+ \&lt;/div\&gt;  
+  
+ \&lt;\!-- إشعار منبثق --\&gt;  
+ \&lt;div class="toast" id="toast" role="status" aria-live="polite"\&gt;\&lt;/div\&gt;  
+  
+ \&lt;script src="app.js"\&gt;\&lt;/script\&gt;  
+\&lt;/body\&gt;  
+\&lt;/html\&gt;

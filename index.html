@@ -1,559 +1,132 @@
-Code
-Complete React + Tailwind CSS source code for the Student Registration page featuring a
-full-screen university campus background image (Vanguard Academic Institute dusk plaza)
-.with a modern glassmorphic registration card
-Setup Instructions
-Save the generated university background image to your project's public/images/ .1
-.folder as university-background.png
-:Ensure Tailwind CSS and lucide-react (optional, for icons) are installed .2
-npm install lucide-react
-Place the component below in src/pages/StudentRegistration.jsx and .1
-.render it in your app
----
-src/pages/StudentRegistration.jsx
-;"import React, { useState } from "react
-{ import
-,User
-,Mail
-,Lock
-,Eye
-,EyeOff
-,GraduationCap
-,Phone
-,IdCard
-,CheckCircle2
-,AlertCircle
-;"from "lucide-react }
-{ )(export default function StudentRegistration
-{(const [formData, setFormData] = useState
-,"" :fullName
-,"" :studentId
-,"" :email
-,"" :phone
-,"" :department
-,"" :academicYear
-,"" :password ,"" :confirmPassword
-,agreeTerms: false
-;)}
-;)const [showPassword, setShowPassword] = useState(false
-const [showConfirmPassword, setShowConfirmPassword] =
-;)useState(false
-;)}{(const [errors, setErrors] = useState
-;)const [submitted, setSubmitted] = useState(false
-[ = const departments
-,"Computer Science"
-,"Information Technology"
-,"Software Engineering"
-,"Artificial Intelligence"
-,"Business Administration"
-,"Engineering"
-;]
-[ = const academicYears
-,")Year 1 (Freshman"
-,")Year 2 (Sophomore"
-,")Year 3 (Junior"
-,")Year 4 (Senior"
-;]
-{ >= )const handleChange = (e
-;const { name, value, type, checked } = e.target
-{( >= )setFormData((prev
-,prev...
-,name]: type === "checkbox" ? checked : value[
-;))}
-{ )]if (errors[name
-;))} "" :]setErrors((prev) => ({ ...prev, [name
-}
-;}
-{ >= )( = const validate
-;}{ = const newErrors
-{ ))(if (!formData.fullName.trim ;".newErrors.fullName = "Full name is required
-}
-{ ))(if (!formData.studentId.trim
-;".newErrors.studentId = "Student ID is required
-}
-{ ))(if (!formData.email.trim
-;".newErrors.email = "Email address is required
-{ ))else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email }
-;".newErrors.email = "Enter a valid email address
-}
-{ ))(if (!formData.phone.trim
-;".newErrors.phone = "Phone number is required
-}
-{ )if (!formData.department
-;".newErrors.department = "Please select a department
-}
-{ )if (!formData.academicYear
-;".newErrors.academicYear = "Please select your academic year
-}
-{ )if (!formData.password
-;".newErrors.password = "Password is required
-{ )else if (formData.password.length < 8 }
-newErrors.password = "Password must be at least 8
-;".characters
-}
-{ )if (formData.confirmPassword !== formData.password
-;".newErrors.confirmPassword = "Passwords do not match
-}
-{ )if (!formData.agreeTerms
-newErrors.agreeTerms = "You must agree to the terms and
-;".conditions
-}
-;)setErrors(newErrors
-;return Object.keys(newErrors).length === 0
-;}
-{ >= )const handleSubmit = (e
-;)(e.preventDefault
-{ ))(if (validate
-;)setSubmitted(true ;)console.log("Student Registration Data:", formData
-}
-;}
-( return
-div<
-className="relative min-h-screen w-full bg-cover bg-center bg-
-"no-repeat flex items-center justify-center p-4 sm:p-6 lg:p-8
-{{=style
-,")'backgroundImage: "url('/images/university-background.png
-}}
->
-}/* Dark gradient overlay for readability */{
-div className="absolute inset-0 bg-gradient-to-br from-<
->/ "]slate-950/75 via-slate-900/65 to-blue-950/75 backdrop-blur-[2px
-}/* Main Container */{
-div className="relative z-10 w-full max-w-5xl grid grid-<
-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden shadow-2xl border
->"border-white/15 bg-white/10 backdrop-blur-xl
-}/* Left Branding Panel */{
-div className="lg:col-span-5 p-8 sm:p-10 flex flex-col<
-justify-between bg-gradient-to-b from-blue-950/60 to-slate-950/70
->"text-white
->div<
->"div className="inline-flex items-center gap-3 mb-8<
-div className="p-2.5 rounded-xl bg-blue-500/20 border<
->"border-blue-400/30 text-blue-300
->/ "GraduationCap className="w-7 h-7<
->div/<
->div<
->"h2 className="text-lg font-bold tracking-wide<
-Vanguard Academic Institute
->h2/<
->"p className="text-xs text-blue-200/80<
-Student Portal & Registration
->p/<
->div/<
->div/< h1 className="text-3xl sm:text-4xl font-bold leading-<
->"tight mb-4
-Begin Your Academic Journey
->h1/<
-p className="text-sm sm:text-base text-slate-200/85<
->"leading-relaxed
-Create your student account to access course
-registration, class
-schedules, grades, and campus announcements in one
-.place
->p/<
->div/<
-div className="mt-10 pt-6 border-t border-white/15 space-<
->"y-3 text-sm text-slate-200/90
->"div className="flex items-center gap-2.5<
-CheckCircle2 className="w-4 h-4 text-emerald-400<
->/ "shrink-0
->span>Instant access to your student dashboard</span<
->div/<
->"div className="flex items-center gap-2.5<
-CheckCircle2 className="w-4 h-4 text-emerald-400<
->/ "shrink-0
-span>Secure university-grade account protection</<
->span
->div/<
->"div className="flex items-center gap-2.5<
-CheckCircle2 className="w-4 h-4 text-emerald-400<
->/ "shrink-0
->span>Manage enrollment and transcripts online</span<
->div/<
->div/<
->div/<
-}/* Right Form Panel */{
-div className="lg:col-span-7 p-6 sm:p-10 bg-slate-950/55<
->"text-white
-( ? submitted{
-div className="h-full flex flex-col items-center<
->"justify-center text-center py-12 div className="w-16 h-16 rounded-full bg-<
-emerald-500/20 border border-emerald-400/40 flex items-center
->"justify-center mb-5 text-emerald-400
->/ "CheckCircle2 className="w-9 h-9<
->div/<
->"h2 className="text-2xl font-bold mb-2<
-!Registration Successful
->h2/<
->"p className="text-slate-300 text-sm max-w-md mb-6<
-Welcome, <span className="font-semibold text-
-.>white">{formData.fullName}</span
-Your student account ({formData.studentId}) has been
-submitted
-.successfully
->p/<
-button<
-"type="button
-{ >= )({=onClick
-;)setSubmitted(false
-{(setFormData
-,"" :fullName
-,"" :studentId
-,"" :email
-,"" :phone
-,"" :department
-,"" :academicYear
-,"" :password
-,"" :confirmPassword
-,agreeTerms: false
-;)}
-}}
-className="px-6 py-2.5 rounded-xl bg-blue-600
-"hover:bg-blue-500 transition font-medium text-sm
->
-Register Another Student
->button/<
->div/<
-( : )
-form onSubmit={handleSubmit} noValidate<
->"className="space-y-4
->"div className="mb-6< h2 className="text-2xl font-bold">Student<
->Registration</h2
->"p className="text-sm text-slate-300 mt-1<
-.Fill in your details below to create your account
->p/<
->div/<
-}/* Row 1: Full Name & Student ID */{
-div className="grid grid-cols-1 sm:grid-cols-2<
->"gap-4
->div<
-label className="block text-xs font-medium text-<
->"slate-200 mb-1.5
-Full Name
->label/<
->"div className="relative<
-User className="w-4 h-4 text-slate-400 absolute<
->/ "left-3.5 top-1/2 -translate-y-1/2
-input<
-"type="text
-"name="fullName
-}value={formData.fullName
-}onChange={handleChange
-"placeholder="Ahmed Mohamed
-className="w-full pl-10 pr-4 py-2.5 rounded-xl
-bg-white/10 border border-white/15 text-sm text-white placeholder-
-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500
-"focus:border-transparent
->/
->div/<
-( && errors.fullName{
-p className="mt-1 text-xs text-rose-400 flex<
->"items-center gap-1
->/ "AlertCircle className="w-3.5 h-3.5<
-}errors.fullName{
->p/<
-})
->div/<
->div< label className="block text-xs font-medium text-<
->"slate-200 mb-1.5
-Student ID
->label/<
->"div className="relative<
-IdCard className="w-4 h-4 text-slate-400<
->/ "absolute left-3.5 top-1/2 -translate-y-1/2
-input<
-"type="text
-"name="studentId
-}value={formData.studentId
-}onChange={handleChange
-"placeholder="202600123
-className="w-full pl-10 pr-4 py-2.5 rounded-xl
-bg-white/10 border border-white/15 text-sm text-white placeholder-
-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500
-"focus:border-transparent
->/
->div/<
-( && errors.studentId{
-p className="mt-1 text-xs text-rose-400 flex<
->"items-center gap-1
->/ "AlertCircle className="w-3.5 h-3.5<
-}errors.studentId{
->p/<
-})
->div/<
->div/<
-}/* Row 2: Email & Phone */{
-div className="grid grid-cols-1 sm:grid-cols-2<
->"gap-4
->div<
-label className="block text-xs font-medium text-<
->"slate-200 mb-1.5
-University Email
->label/<
->"div className="relative<
-Mail className="w-4 h-4 text-slate-400 absolute<
->/ "left-3.5 top-1/2 -translate-y-1/2
-input< "type="email
-"name="email
-}value={formData.email
-}onChange={handleChange
-"placeholder="student@vanguard.edu
-className="w-full pl-10 pr-4 py-2.5 rounded-xl
-bg-white/10 border border-white/15 text-sm text-white placeholder-
-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500
-"focus:border-transparent
->/
->div/<
-( && errors.email{
-p className="mt-1 text-xs text-rose-400 flex<
->"items-center gap-1
->/ "AlertCircle className="w-3.5 h-3.5<
-}errors.email{
->p/<
-})
->div/<
->div<
-label className="block text-xs font-medium text-<
->"slate-200 mb-1.5
-Phone Number
->label/<
->"div className="relative<
-Phone className="w-4 h-4 text-slate-400<
->/ "absolute left-3.5 top-1/2 -translate-y-1/2
-input<
-"type="tel
-"name="phone
-}value={formData.phone
-}onChange={handleChange
-"placeholder="+20 100 000 0000
-className="w-full pl-10 pr-4 py-2.5 rounded-xl
-bg-white/10 border border-white/15 text-sm text-white placeholder-
-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500
-"focus:border-transparent
->/
->div/<
-( && errors.phone{ p className="mt-1 text-xs text-rose-400 flex<
->"items-center gap-1
->/ "AlertCircle className="w-3.5 h-3.5<
-}errors.phone{
->p/<
-})
->div/<
->div/<
-}/* Row 3: Department & Academic Year */{
-div className="grid grid-cols-1 sm:grid-cols-2<
->"gap-4
->div<
-label className="block text-xs font-medium text-<
->"slate-200 mb-1.5
-Department
->label/<
-select<
-"name="department
-}value={formData.department
-}onChange={handleChange
-className="w-full px-3.5 py-2.5 rounded-xl bg-
-slate-900/90 border border-white/15 text-sm text-white
-focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-
-"transparent
->
->option value="">Select department</option<
-( >= )departments.map((dept{
->}option key={dept} value={dept<
-}dept{
->option/<
-}))
->select/<
-( && errors.department{
-p className="mt-1 text-xs text-rose-400 flex<
->"items-center gap-1
->/ "AlertCircle className="w-3.5 h-3.5<
-}errors.department{
->p/<
-})
->div/< >div<
-label className="block text-xs font-medium text-<
->"slate-200 mb-1.5
-Academic Year
->label/<
-select<
-"name="academicYear
-}value={formData.academicYear
-}onChange={handleChange
-className="w-full px-3.5 py-2.5 rounded-xl bg-
-slate-900/90 border border-white/15 text-sm text-white
-focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-
-"transparent
->
->option value="">Select year</option<
-( >= )academicYears.map((year{
->}option key={year} value={year<
-}year{
->option/<
-}))
->select/<
-( && errors.academicYear{
-p className="mt-1 text-xs text-rose-400 flex<
->"items-center gap-1
->/ "AlertCircle className="w-3.5 h-3.5<
-}errors.academicYear{
->p/<
-})
->div/<
->div/<
-}/* Row 4: Password & Confirm Password */{
-div className="grid grid-cols-1 sm:grid-cols-2<
->"gap-4
->div<
-label className="block text-xs font-medium text-<
->"slate-200 mb-1.5
-Password
->label/<
->"div className="relative< Lock className="w-4 h-4 text-slate-400 absolute<
->/ "left-3.5 top-1/2 -translate-y-1/2
-input<
-}"type={showPassword ? "text" : "password
-"name="password
-}value={formData.password
-}onChange={handleChange
-"placeholder="Min. 8 characters
-className="w-full pl-10 pr-10 py-2.5 rounded-
-xl bg-white/10 border border-white/15 text-sm text-white
-placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-
-"blue-500 focus:border-transparent
->/
-button<
-"type="button
-onClick={() => setShowPassword((prev) => !
-})prev
-className="absolute right-3 top-1/2
-"-translate-y-1/2 text-slate-400 hover:text-white
-"aria-label="Toggle password visibility
->
-( ? showPassword{
->/ "EyeOff className="w-4 h-4<
-( : )
->/ "Eye className="w-4 h-4<
-})
->button/<
->div/<
-( && errors.password{
-p className="mt-1 text-xs text-rose-400 flex<
->"items-center gap-1
->/ "AlertCircle className="w-3.5 h-3.5<
-}errors.password{
->p/<
-})
->div/<
->div<
-label className="block text-xs font-medium text-<
->"slate-200 mb-1.5
-Confirm Password >label/<
->"div className="relative<
-Lock className="w-4 h-4 text-slate-400 absolute<
->/ "left-3.5 top-1/2 -translate-y-1/2
-input<
-type={showConfirmPassword ? "text" :
-}""password
-"name="confirmPassword
-}value={formData.confirmPassword
-}onChange={handleChange
-"placeholder="Re-enter password
-className="w-full pl-10 pr-10 py-2.5 rounded-
-xl bg-white/10 border border-white/15 text-sm text-white
-placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-
-"blue-500 focus:border-transparent
->/
-button<
-"type="button
-onClick={() => setShowConfirmPassword((prev)
-})=> !prev
-className="absolute right-3 top-1/2
-"-translate-y-1/2 text-slate-400 hover:text-white
-aria-label="Toggle confirm password
-"visibility
->
-( ? showConfirmPassword{
->/ "EyeOff className="w-4 h-4<
-( : )
->/ "Eye className="w-4 h-4<
-})
->button/<
->div/<
-( && errors.confirmPassword{
-p className="mt-1 text-xs text-rose-400 flex<
->"items-center gap-1
->/ "AlertCircle className="w-3.5 h-3.5<
-}errors.confirmPassword{
->p/<
-})
->div/<
->div/< }/* Terms Checkbox */{
->div<
-label className="flex items-start gap-2.5 cursor-<
->"pointer text-xs text-slate-300
-input<
-"type="checkbox
-"name="agreeTerms
-}checked={formData.agreeTerms
-}onChange={handleChange
-className="mt-0.5 rounded border-white/30 bg-
-"white/10 text-blue-600 focus:ring-blue-500
->/
->span<
-I confirm that the information provided is
-accurate and I
-}" "{agree to the university's
-a<
-"href="#terms
-className="text-blue-400 hover:underline font-
-"medium
->
-Terms of Service
-}" "{>a/<
-}" "{and
-a<
-"href="#privacy
-className="text-blue-400 hover:underline font-
-"medium
->
-Privacy Policy
->a/<
-.
->span/<
->label/<
-( && errors.agreeTerms{
-p className="mt-1 text-xs text-rose-400 flex<
->"items-center gap-1
->/ "AlertCircle className="w-3.5 h-3.5<
-}errors.agreeTerms{
->p/< })
->div/<
-}/* Submit Button */{
-button<
-"type="submit
-className="w-full py-3 rounded-xl bg-gradient-to-r
-from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500
-text-white font-semibold text-sm shadow-lg shadow-blue-900/40
-"transition duration-200 cursor-pointer
->
-Create Student Account
->button/<
-p className="text-center text-xs text-slate-300<
->"pt-2
-}" "{?Already have an account
-a<
-"href="#login
-className="text-blue-400 hover:underline font-
-"medium
->
-Sign in here
->a/<
->p/<
->form/<
-})
->div/<
->div/<
->div/<
-;)
-}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1728">
+  <title>هويتي الرقمية | نموذج تجريبي</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" data-page="home">
+        <span class="brand-mark">هـ</span>
+        <span><b>هويتي الرقمية</b><small>منصة الخدمات الوطنية الموحدة</small></span>
+      </a>
+      <div class="side-label">القائمة الرئيسية</div>
+      <nav class="nav">
+        <button class="nav-link active" data-page="home"><span>⌂</span> الرئيسية</button>
+        <button class="nav-link" data-page="verify"><span>◎</span> التحقق التجريبي</button>
+        <button class="nav-link" data-page="profile"><span>▤</span> ملفي الرقمي</button>
+        <button class="nav-link" data-page="family"><span>♧</span> ملف الأسرة</button>
+        <button class="nav-link" data-page="legal"><span>⚖</span> الحالة القانونية</button>
+        <button class="nav-link" data-page="services"><span>▦</span> الجهات والخدمات</button>
+      </nav>
+      <div class="sidebar-note">
+        <span class="note-icon">ⓘ</span>
+        <b>نسخة تجريبية</b>
+        <p>لا تتصل هذه المنصة بأي جهة حكومية ولا تصدر مستندات رسمية.</p>
+      </div>
+      <div class="side-bottom"><span class="online-dot"></span> وضع العرض التجريبي</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">☰</button>
+        <div><span class="eyebrow">بوابتك الرقمية</span><h1 id="pageTitle">الرئيسية</h1></div>
+        <div class="top-actions"><span class="demo-pill">● تجربة تفاعلية</span><div class="avatar">م</div></div>
+      </header>
+
+      <section class="page active" id="page-home">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="hero-kicker">منصة رقمية تجريبية</span>
+            <h2>كل بياناتك وخدماتك<br><em>في مساحة رقمية واحدة</em></h2>
+            <p>تصور أولي لهوية رقمية موحدة تساعد المستخدم على استعراض ملفه وبيانات أسرته ومتابعة الخدمات الافتراضية.</p>
+            <div class="hero-actions"><button class="btn primary" data-go="verify">ابدأ التحقق التجريبي <span>←</span></button><button class="btn ghost" data-go="profile">استعراض الملف الرقمي</button></div>
+          </div>
+          <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="id-card"><div class="id-top"><span class="mini-mark">هـ</span><span>الهوية الرقمية</span><b>DEMO</b></div><div class="id-person"><div class="id-avatar">م</div><div><small>ملف تجريبي</small><strong>مستخدم المنصة</strong><span>رقم مرجعي: DEMO-2026</span></div></div><div class="id-lines"><i></i><i></i><i></i></div><div class="id-foot"><span>EGYPT • DIGITAL PROFILE</span><span>✦</span></div></div><div class="float-chip chip-a">✓ تحقق تجريبي</div><div class="float-chip chip-b">بياناتك في مكان واحد</div></div>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">نظرة عامة</span><h3>مساحة العمل الرقمية</h3></div><span class="muted">جميع البيانات المعروضة افتراضية</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon blue">▤</span><div><small>الملف الشخصي</small><strong>جاهز للتجربة</strong><small class="positive">يمكنك إدخال بيانات اختبار</small></div></article>
+          <article class="stat-card"><span class="stat-icon violet">♧</span><div><small>أفراد الأسرة</small><strong id="familyCount">0</strong><small>سجلات تجريبية</small></div></article>
+          <article class="stat-card"><span class="stat-icon amber">▦</span><div><small>الخدمات المتاحة</small><strong>08</strong><small>خدمات افتراضية</small></div></article>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">ابدأ من هنا</span><h3>أقسام المنصة</h3></div></div>
+        <div class="feature-grid">
+          <button class="feature-card" data-go="verify"><span class="feature-icon">◎</span><b>التحقق التجريبي</b><small>محاكاة خطوات التحقق من الهوية</small><span class="card-arrow">←</span></button>
+          <button class="feature-card" data-go="profile"><span class="feature-icon">▤</span><b>ملفي الرقمي</b><small>استعراض وتعديل بيانات اختبار</small><span class="card-arrow">←</span></button>
+          <button class="feature-card" data-go="family"><span class="feature-icon">♧</span><b>ملف الأسرة</b><small>إضافة روابط قرابة افتراضية</small><span class="card-arrow">←</span></button>
+          <button class="feature-card" data-go="services"><span class="feature-icon">▦</span><b>الجهات والخدمات</b><small>استعراض نماذج الخدمات الوطنية</small><span class="card-arrow">←</span></button>
+        </div>
+      </section>
+
+      <section class="page" id="page-verify">
+        <div class="page-intro"><span class="eyebrow">خطوة الأمان</span><h2>التحقق التجريبي من الهوية</h2><p>هذه محاكاة لشرح تجربة المستخدم فقط. لا يتم إنشاء بصمة حيوية أو حفظ بيانات بيومترية.</p></div>
+        <div class="notice"><b>تنبيه الخصوصية</b><span>لا تستخدم صورة أو بيانات حقيقية. معاينة الكاميرا اختيارية ومحلية ولا يتم رفعها أو حفظها.</span></div>
+        <div class="verify-grid">
+          <article class="verify-card"><div class="verify-symbol">◉</div><span class="step-tag">الخطوة 01</span><h3>معاينة الوجه</h3><p>يمكن فتح الكاميرا لمعاينة محلية مؤقتة، أو تخطيها في العرض التجريبي.</p><video id="cameraPreview" autoplay muted playsinline hidden></video><div class="camera-placeholder" id="cameraPlaceholder">◉<small>لا توجد معاينة نشطة</small></div><div class="button-row"><button class="btn primary small" id="cameraStart">تشغيل الكاميرا</button><button class="btn light small" id="cameraStop">إيقاف</button></div><button class="text-button complete-step" data-step="face">تخطي وإكمال المحاكاة</button></article>
+          <article class="verify-card"><div class="verify-symbol eye">◎</div><span class="step-tag">الخطوة 02</span><h3>محاكاة فحص العين</h3><p>واجهة توضيحية فقط؛ لا يتم فحص العين أو تحليلها فعليًا.</p><div class="scan-visual"><span>◎</span><i></i></div><button class="btn primary full complete-step" data-step="eye">تنفيذ المحاكاة</button></article>
+          <article class="verify-card"><div class="verify-symbol finger">≋</div><span class="step-tag">الخطوة 03</span><h3>محاكاة بصمة الإصبع</h3><p>المتصفح لا يقرأ البصمة الخام من مستشعر الهاتف في هذا النموذج.</p><div class="finger-visual">≋</div><button class="btn primary full complete-step" data-step="finger">تنفيذ المحاكاة</button></article>
+        </div>
+        <div class="progress-panel"><div class="progress-head"><b>تقدم التحقق</b><span id="verifyProgressText">0 من 3 مكتملة</span></div><div class="progress-track"><i id="verifyProgress"></i></div><div class="progress-foot"><span id="verifyStatus">أكمل الخطوات التجريبية للمتابعة.</span><button class="btn primary" id="continueProfile" disabled>الانتقال إلى ملفي الرقمي ←</button></div></div>
+      </section>
+
+      <section class="page" id="page-profile">
+        <div class="page-intro"><span class="eyebrow">المعلومات الشخصية</span><h2>ملفي الوطني الرقمي</h2><p>أدخل بيانات افتراضية فقط. الحقول الحساسة اختيارية ولا تحفظ في المتصفح.</p></div>
+        <div class="notice"><b>بيانات اختبار فقط</b><span>لا تدخل رقمك القومي الحقيقي أو عنوانك أو أي معلومات شخصية حساسة.</span></div>
+        <form class="form-card" id="profileForm">
+          <div class="form-title"><span class="feature-icon">▤</span><div><h3>البيانات الأساسية</h3><small>يمكنك ترك أي حقل غير مناسب فارغًا.</small></div></div>
+          <div class="form-grid">
+            <label>الاسم التجريبي<input name="fullName" placeholder="مثال: محمد أحمد" maxlength="60"></label>
+            <label>رقم مرجعي وهمي<input name="demoId" placeholder="مثال: DEMO-12345" maxlength="20"></label>
+            <label>تاريخ الميلاد<input name="birthDate" type="date"></label>
+            <label>النوع<select name="gender"><option value="">اختر</option><option>ذكر</option><option>أنثى</option><option>أفضل عدم الإفصاح</option></select></label>
+            <label>الجنسية<select name="nationality"><option value="">اختر</option><option>مصري</option><option>أخرى</option><option>أفضل عدم الإفصاح</option></select></label>
+            <label>المحافظة<input name="governorate" placeholder="محافظة افتراضية"></label>
+            <label>الحالة الاجتماعية<select name="marital"><option value="">اختر</option><option>أعزب</option><option>متزوج</option><option>مطلق</option><option>أرمل</option><option>أفضل عدم الإفصاح</option></select></label>
+            <label>الحالة الوظيفية<input name="work" placeholder="مثال: طالب / موظف"></label>
+            <label>المؤهل الدراسي<input name="education" placeholder="المؤهل الدراسي"></label>
+            <label>الديانة (اختياري)<select name="religion"><option value="">بدون تحديد</option><option>مسلم</option><option>مسيحي</option><option>أخرى</option><option>أفضل عدم الإفصاح</option></select></label>
+          </div>
+          <div class="form-actions"><span class="muted">يتم الاحتفاظ بالحقول غير الحساسة محليًا كتجربة.</span><button class="btn primary" type="submit">حفظ بيانات الاختبار</button></div>
+          <p class="form-feedback" id="profileFeedback" role="status"></p>
+        </form>
+      </section>
+
+      <section class="page" id="page-family">
+        <div class="page-intro"><span class="eyebrow">الروابط العائلية</span><h2>ملف الأسرة</h2><p>أنشئ شجرة عائلة توضيحية باستخدام أسماء وسجلات افتراضية فقط.</p></div>
+        <div class="family-layout">
+          <form class="form-card family-form" id="familyForm"><div class="form-title"><span class="feature-icon">＋</span><div><h3>إضافة فرد تجريبي</h3><small>لا تستخدم بيانات أفراد حقيقيين.</small></div></div><label>الاسم الافتراضي<input name="name" required placeholder="اسم تجريبي" maxlength="50"></label><label>صلة القرابة<select name="relation" required><option value="">اختر صلة القرابة</option><option>الأب</option><option>الأم</option><option>الزوج / الزوجة</option><option>ابن / ابنة</option><option>أخ / أخت</option><option>قريب آخر</option></select></label><label>معرّف اختبار اختياري<input name="ref" placeholder="FAMILY-001" maxlength="20"></label><button class="btn primary full" type="submit">إضافة إلى شجرة الأسرة</button></form>
+          <div class="family-tree-card"><div class="tree-head"><div><h3>شجرة الأسرة التجريبية</h3><small>العلاقات المضافة على هذا الجهاز</small></div><span class="count-badge" id="familyBadge">0 أفراد</span></div><div class="tree-root"><span class="tree-avatar">م</span><b>صاحب الملف التجريبي</b><small>الحساب الرئيسي</small></div><div class="tree-connector"></div><div class="family-list" id="familyList"><div class="empty-state">لم تتم إضافة أفراد بعد.<br>استخدم النموذج لإضافة سجلات تجريبية.</div></div></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-legal">
+        <div class="page-intro"><span class="eyebrow">قسم الاستعلامات</span><h2>الحالة القانونية</h2><p>صفحة توضيحية لعرض حالة طلب استعلام افتراضي، وليست نتيجة بحث في سجلات رسمية.</p></div>
+        <div class="legal-card"><div class="legal-icon">⚖</div><div><span class="status-label">حالة الاستعلام</span><h3 id="legalStatus">لم يتم إجراء استعلام</h3><p id="legalDescription">لا توجد أي صلة إلكترونية بالنيابة العامة أو المحاكم أو قواعد البيانات الرسمية.</p></div></div>
+        <div class="notice"><b>مهم</b><span>لا يمكن لهذا النموذج تحديد وجود أحكام أو قضايا، ولا يصدر شهادة صحيفة حالة جنائية أو أي مستند قانوني.</span></div>
+        <button class="btn primary" id="legalDemo">عرض حالة تجريبية</button>
+      </section>
+
+      <section class="page" id="page-services">
+        <div class="page-intro"><span class="eyebrow">دليل المنصة</span><h2>الجهات والخدمات الوطنية</h2><p>نماذج استرشادية لخدمات يمكن تصورها داخل منصة موحدة مستقبلًا، دون أي ربط فعلي.</p></div>
+        <div class="service-grid">
+          <article class="service-card"><span class="service-icon">▣</span><div><h3>الأحوال المدنية</h3><p>نموذج طلب بيانات أو مستند مدني.</p><span class="service-state">خدمة تجريبية</span></div><button data-service="الأحوال المدنية">عرض التفاصيل ←</button></article>
+          <article class="service-card"><span class="service-icon">⚖</span><div><h3>النيابة العامة</h3><p>نموذج متابعة طلب استعلام افتراضي.</p><span class="service-state">خدمة تجريبية</span></div><button data-service="النيابة العامة">عرض التفاصيل ←</button></article>
+          <article class="service-card"><span class="service-icon">§</span><div><h3>المحاكم</h3><p>تصور لمتابعة طلبات وخدمات قضائية.</p><span class="service-state">خدمة تجريبية</span></div><button data-service="المحاكم">عرض التفاصيل ←</button></article>
+          <article class="service-card"><span class="service-icon">▤</span><div><h3>الخدمات التعليمية</h3><p>نموذج طلب إفادة أو بيان تعليمي.</p><span class="service-state">خدمة تجريبية</span></div><button data-service="الخدمات التعليمية">عرض التفاصيل ←</button></article>
+          <article class="service-card"><span class="service-icon">✚</span><div><h3>الخدمات الصحية</h3><p>تصور لطلب أو متابعة خدمة صحية.</p><span class="service-state">خدمة تجريبية</span></div><button data-service="الخدمات الصحية">عرض التفاصيل ←</button></article>
+          <article class="service-card"><span class="service-icon">⌂</span><div><h3>الخدمات الحكومية</h3><p>دليل افتراضي للخدمات العامة.</p><span class="service-state">خدمة تجريبية</span></div><button data-service="الخدمات الحكومية">عرض التفاصيل ←</button></article>
+        </div>
+      </section>
+
+      <footer class="footer"><span>هويتي الرقمية © 2026 — نموذج واجهات تجريبي</span><span>غير تابع لأي جهة حكومية • لا توجد معاملات حقيقية</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
